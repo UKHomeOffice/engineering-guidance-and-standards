@@ -4,6 +4,7 @@ public
 npm-debug.log
 .DS_Store
 _site
+_site_e2e
 /.idea/
 .dccache
 /.vscode/
