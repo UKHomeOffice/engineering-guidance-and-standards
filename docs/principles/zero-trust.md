@@ -7,6 +7,16 @@ tags:
 - Security
 - Software design
 - Observability
+related:
+  sections:
+    - title: Related links
+      items:
+        - text: Control AI agent privilege
+          href: /standards/control-ai-agent-privilege/
+        - text: Control access to data
+          href: /standards/control-access-to-data/
+        - text: Log and trace agent actions and reasoning
+          href: /standards/log-and-trace-agent-actions-and-reasoning/
 ---
 
 Zero trust architecture replaces implicit network-based trust, instead monitoring, authenticating and authorising across all access requests. Don't assume the trustworthiness of users, agents or networks. Build access policies and validation into the layers of interaction across your systems.

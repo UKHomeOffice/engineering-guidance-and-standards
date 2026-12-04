@@ -5,6 +5,14 @@ title: Quality assurance and testing
 date: 2025-07-25
 tags:
 - Quality engineering
+related:
+  sections:
+    - title: Related links
+      items:
+        - text: Hold AI-generated work to existing standards
+          href: /standards/hold-ai-generated-work-to-existing-standards/
+        - text: Verify AI-generated work before you trust it
+          href: /principles/verify-ai-generated-work-before-you-trust-it/
 ---
 
 These principles represent the minimum set of considerations for any QAT activity.
