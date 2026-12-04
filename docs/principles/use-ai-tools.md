@@ -6,9 +6,21 @@ date: 2026-05-18
 tags:
 - Artificial intelligence (AI)
 - Ways of working
+related:
+  sections:
+    - title: Related links
+      items:
+        - text: Use approved tools only
+          href: /standards/use-approved-tools-only/
+        - text: Control AI agent privilege
+          href: /standards/control-ai-agent-privilege/
+        - text: Humans are accountable for AI-generated work
+          href: /principles/humans-are-accountable-for-ai-generated-work/
+        - text: Verify AI-generated work before you trust it
+          href: /principles/verify-ai-generated-work-before-you-trust-it/
 ---
 
-When you design and build products in Home Office Digital, you should [use generative AI](https://engineering.homeoffice.gov.uk/standards/use-ai/) to save time, be more efficient and test your code for bugs and errors.
+When you design and build products in Home Office Digital, you should use generative AI to save time, be more efficient and test your code for bugs and errors.
 
 ---
 
