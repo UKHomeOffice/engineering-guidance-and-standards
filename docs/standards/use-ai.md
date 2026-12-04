@@ -2,7 +2,7 @@
 layout: standard
 order: 1
 title: Use AI
-date: 2026-03-20
+date: 2026-12-04
 id: SEGAS-00020
 tags:
   - Generative AI
@@ -26,7 +26,6 @@ Developed with assistance from Copilot
 ## Requirement(s)
 
 - [AI‑assisted outputs MUST be reviewed and approved by a human before reaching production](#aiassisted-outputs-must-be-reviewed-and-approved-by-a-human-before-reaching-production)
-- [AI‑assisted changes MUST be traceable through engineering processes](#aiassisted-changes-must-be-traceable-through-engineering-processes)
 - [You MUST test your code](#you-must-test-your-code)
 - [You MUST follow the guardrails](#you-must-follow-the-guardrails)
 - [You MUST plan for the worst](#you-must-plan-for-the-worst)
@@ -38,29 +37,9 @@ Developed with assistance from Copilot
 
 ### AI‑assisted outputs MUST be reviewed and approved by a human before reaching production
 
-Teams must ensure any AI-assisted code or outputs are reviewed and approved by suitably qualified and experienced people. This must happen before code reaches production. Usually this would be done through a code review and testing.
+Teams must ensure any AI-assisted code or outputs are reviewed and approved by suitably qualified and experienced people before code reaches production. Usually this would be done through regular testing and PR code reviews whilst deploying and testing through upward environments before releasing to production.
 
-Teams will retain full accountability for all AI‑assisted code and outputs. AI tools cannot replace human judgement, understanding, ownership, or responsibility for decisions, designs, or changes made to systems.
-
-Teams need to be confident that they understand what they are running and can assert its security and maintainability.
-
-### AI‑assisted changes MUST be traceable through engineering processes
-
-AI‑assisted changes must be marked as such, made visible, and be auditable through standard engineering practices (e.g. commits, pull requests, reviews). Teams should be able to demonstrate how AI‑generated outputs were reviewed, validated, and approved through existing processes.
-
-An example of how this could be done:
-
-In a commit message using a marker such as:
-
-```
-Add input validation for email field [AI-assisted]
-```
-
-And in a pull request description this states:
-
-```
-Parts of this change were generated with the assistance of an AI coding tool and have been reviewed and amended by the author.
-```
+Teams will retain full accountability for all code and outputs they commit and deploy, whether AI-assisted or not. AI tools cannot replace human judgement, understanding, ownership, or responsibility for decisions, designs, or changes made to systems.  Therefore, teams need to be confident in understanding what they are running and can assert its security and maintainability.
 
 ### You MUST test your code
 
@@ -80,7 +59,15 @@ Designs and delivery approaches should account for the impact of AI‑related fa
 
 ### You MUST ensure that sensitive, personal, classified, or otherwise restricted data is not exposed to AI tools unless explicitly approved
 
-You must ensure that AI tools are used in accordance with Home Office data handling, security, and information assurance policies. Sensitive or restricted information must not be shared with AI tools unless explicit approval has been granted through appropriate governance and assurance processes.
+You must ensure AI tools are used in line with Home Office data handling, security, and information assurance policies. Sensitive, personal, classified, or otherwise restricted data must not be shared with AI tools unless explicit approval has been granted under the relevant policy and control framework. This includes (but is not limited to) production data, personally identifiable information (PII), secrets, credentials, tokens, keys, internal configurations, and other protected operational data.
+
+As a minimum:
+
+- You **MUST NOT** use AI tools to review, process, or prompt with production data containing real PII unless explicitly approved.
+- Any data used with AI tools for development, testing, or analysis **SHOULD** be synthetic or appropriately anonymised, in line with policy requirements.
+- You **MUST NOT** expose secrets to AI tools (for example API keys, access tokens, passwords, private keys, certificates, or connection strings).
+- If secrets are accidentally exposed, they **MUST** be treated as compromised: revoke or rotate immediately, assess impact, and report/escalate in line with security incident procedures.
+- You **MUST** ensure prompts, uploads, and generated outputs are handled in accordance with data classification and retention requirements.
 
 ### AI‑assisted code MUST meet the same security expectations as human‑written code
 
