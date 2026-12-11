@@ -23,6 +23,45 @@ test.describe("Standards page loaded test", () => {
   });
 });
 
+test.describe("Standard requirement cards", () => {
+  test("menu links scroll to the requirement cards", async ({ page }) => {
+    await page.goto(`${testing_params.TEST_ROOT_URL}/standards/developer-testing/`);
+
+    const cards = page.locator("ic-card-vertical");
+    await expect.poll(() => page.evaluate(() =>
+      Boolean(customElements.get("ic-card-vertical"))
+    )).toBe(true);
+    await expect(cards).toHaveCount(6);
+    await expect(cards.nth(0)).toHaveAttribute("id", "SEGAS-00013-R001");
+    await expect(cards.nth(5)).toHaveAttribute("id", "SEGAS-00013-R006");
+    await expect(cards.nth(0)).toContainText("You MUST test early and often");
+    await expect(cards.nth(0)).toContainText("Writing tests early and often in a software development process");
+    const menuLink = page.locator('a[href="#you-must-test-early-and-often"]');
+    await expect(menuLink).toHaveCount(1);
+    await expect(page.locator("#you-must-test-early-and-often"))
+      .toHaveAttribute("aria-labelledby", "SEGAS-00013-R001-heading");
+    await menuLink.click();
+    await expect(page).toHaveURL(/#you-must-test-early-and-often$/);
+    await expect(cards.nth(0)).toBeInViewport();
+    const targetedSection = page.locator(".app-standard-requirement-section:target");
+    await expect(targetedSection).toHaveCount(1);
+    await expect(targetedSection).toHaveCSS("outline-style", "solid");
+    await expect(targetedSection).toHaveCSS("outline-width", "3px");
+  });
+
+  test("generated menu links scroll to the matching requirement card", async ({ page }) => {
+    await page.goto(`${testing_params.TEST_ROOT_URL}/standards/low-code-workflow-naming/`);
+
+    const menuLink = page.locator(".app-standard-requirements-menu a").nth(2);
+    await expect(menuLink).toHaveCount(1);
+    const targetId = decodeURIComponent((await menuLink.getAttribute("href")).slice(1));
+    const targetSection = page.locator(`section.app-standard-requirement-section[id="${targetId}"]`);
+    await expect(targetSection).toHaveCount(1);
+    await menuLink.click();
+    await expect(targetSection).toBeInViewport();
+  });
+});
+
 test.describe("Principles page loaded test", () => {
   test("finds the page listing all principles", async ({ page }) => {
     await page.goto(testing_params.TEST_ROOT_URL);

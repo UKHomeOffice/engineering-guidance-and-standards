@@ -15,15 +15,6 @@ Home Office engineering principles will be written to include each of the compon
 
 ## Requirement(s)
 
-- [A principle MUST have a title](#a-principle-must-have-a-title)
-- [A principle MUST have a description](#a-principle-must-have-a-description)
-- [A principle MUST have a rationale](#a-principle-must-have-a-rationale)
-- [A principle MUST state expected applications and implications](#a-principle-must-include-applications-and-implications)
-- [A principle MUST have tags](#a-principle-must-have-tags)
-- [A principle MUST show when it was last updated](#a-principle-must-show-when-it-was-last-updated)
-
----
-
 ### A principle MUST have a title
 
 State the essence of the principle and make it easy to remember. Avoid ambiguous words such as: "support", "open", "consider", and remove unnecessary adjectives and adverbs (fluff). The title must be included as part of the page metadata.

@@ -35,13 +35,6 @@ Testing can come in different forms, for example unit/integration/mutation/prope
 
 ## Requirement(s)
 
-- [You MUST test early and often](#you-must-test-early-and-often)
-- [You MUST automate tests](#you-must-automate-tests)
-- [You MUST make tests repeatable](#you-must-make-tests-repeatable)
-- [You MUST have a way of measuring the effectiveness of testing](#you-must-have-a-way-of-measuring-the-effectiveness-of-testing)
-- [Tests MUST have a purpose and explicit result](#tests-must-have-a-purpose-and-explicit-result)
-- [You MUST think about the edge cases](#you-must-think-about-the-edge-cases)
-
 ### You MUST test early and often
 
 Writing tests early and often in a software development process reduces the amount of time spent debugging. Good tests written early helps improve the overall assurance and design quality of your application.

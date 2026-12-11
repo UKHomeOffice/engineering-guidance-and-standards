@@ -27,17 +27,6 @@ When designing an API aspects such as naming and versioning will help with not o
 
 ## Requirement(s)
 
-- [You MUST include a form of versioning to your API](#you-must-include-a-form-of-versioning-to-your-api)
-- [You MUST return appropriate status codes from each endpoint](#you-must-return-appropriate-status-codes-from-each-endpoint)
-- [You MUST use appropriate nouns for resource names](#you-must-use-appropriate-nouns-for-resource-names)
-- [You MUST include some way to observe your API](#you-must-include-some-way-to-observe-your-api)
-- [You MUST apply security best practices](#you-must-apply-security-best-practices)
-- [You MUST validate inputs](#you-must-validate-inputs)
-- [You MUST consider authentication and authorisation](#you-must-consider-authentication-and-authorisation)
-- [You MUST test your API](#you-must-test-your-api)
-- [You MUST consider scalability of your API](#you-must-consider-scalability-of-your-api)
-- [You MUST use an API Specification](#you-must-use-an-api-specification)
-
 ### You MUST include a form of versioning to your API
 
 It is good practice to maintain and keep a good versioning of your API where appropriate, when using versioning it is recommended we follow the [semver standards](https://semver.org).

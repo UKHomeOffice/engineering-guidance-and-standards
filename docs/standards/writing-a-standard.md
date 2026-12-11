@@ -17,13 +17,6 @@ information.
 
 ## Requirement(s)
 
-- [A standard MUST have an ID](#a-standard-must-have-an-id)
-- [A standard MUST have a Title](#a-standard-must-have-a-title)
-- [A standard MUST have a Description](#a-standard-must-have-a-description)
-- [A standard MUST have one or more Requirements](#a-standard-must-have-one-or-more-requirements)
-- [A standard MUST have Tags](#a-standard-must-have-tags)
-- [A standard MUST show when it was Last Updated](#a-standard-must-show-when-it-was-last-updated)
-
 ### A standard MUST have an ID
 
 An unambiguous and unique identifier is needed for each standard. This provides clarity and can be helpful in communication. This must be included as part of the page metadata.
@@ -60,7 +53,7 @@ The requirements are the explicit expectations of the standard. Engineers need t
 
 There must be details on the context and justification of each requirement, as this provides clarity and will add the spirit to the letter of the law.
 
-When writing requirements, include a list of requirements after the standard's description, which link to the context, description and any supporting information below. The site builder expects an unordered list of links, each linking to the header for that requirement's section.
+Write each requirement as a level-three heading followed by its description and any supporting information. The site automatically generates the requirements menu and a separate card for each heading, in heading order. Do not add a manual menu list or card markup. Each card ID uses the standard ID and the requirement's sequence.
 
 ### A standard MUST have tags
 

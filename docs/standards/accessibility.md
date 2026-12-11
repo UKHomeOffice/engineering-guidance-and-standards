@@ -23,8 +23,6 @@ To provide consistency for users and product teams, the Home Office Accessibilit
 
 ## Requirement
 
-- [Products MUST be developed to meet the Home Office Accessibility Standard](#products-must-be-developed-to-meet-the-home-office-accessibility-standard)
-
 ### Products MUST be developed to meet the Home Office Accessibility Standard
 
 The [Home Office Accessibility Standard is available on the Home Office design system website](https://design.homeoffice.gov.uk/accessibility/standard). Become familiar with the requirements, ensure that they are met, and [engage with the Home Office accessibility team](mailto:accessibility@homeoffice.gov.uk) when developing products.

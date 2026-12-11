@@ -1,5 +1,36 @@
 {% extends "layouts/content.njk" %}
 
+{% block mainContent %}
+  {% set standardContent = content | extractRequirementCards(id) %}
+  {% call appProseScope() %}
+    {{ standardContent.before | safe }}
+    <ul class="govuk-list app-standard-requirements-menu">
+      {% for requirement in standardContent.requirements %}
+        <li><a class="govuk-link" href="{{ requirement.menuHref }}">{{ requirement.title }}</a></li>
+      {% endfor %}
+    </ul>
+    <div class="app-standard-requirement-cards">
+      {% for requirement in standardContent.requirements %}
+        {% set headingId = requirement.requirementId ~ "-heading" %}
+        <section
+          id="{{ requirement.sectionId }}"
+          aria-labelledby="{{ headingId }}"
+          tabindex="-1"
+          class="app-standard-requirement-section"
+        >
+          <ic-card-vertical id="{{ requirement.requirementId }}" full-width>
+            <div slot="heading" class="app-standard-requirement-card__heading">
+              <p class="govuk-caption-m app-standard-requirement-card__id">{{ requirement.requirementId }}</p>
+              <h3 id="{{ headingId }}" class="govuk-heading-m">{{ requirement.title }}</h3>
+            </div>
+            <div slot="message">{{ requirement.description | safe }}</div>
+          </ic-card-vertical>
+        </section>
+      {% endfor %}
+    </div>
+  {% endcall %}
+{% endblock %}
+
 {% block sidebar %}
   {{ navigationList(page.url, "Standards", collections.getAllStandardsOrderedByID) }}
   {{ super() }}

@@ -26,9 +26,6 @@ When commit signing is not enforced, it is feasible for code to be committed wit
 
 ## Requirement(s)
 
-- [All code commits MUST be cryptographically signed by the author of that commit](#all-code-commits-must-be-cryptographically-signed-by-the-author-of-that-commit)
-- [All Source code repositories MUST require all commits be signed](#all-source-code-repositories-must-require-all-commits-be-signed)
-
 ### All code commits MUST be cryptographically signed by the author of that commit
 
 Guidance on configuring git commit signing with common source code management systems is available as below.

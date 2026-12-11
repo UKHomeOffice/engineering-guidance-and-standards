@@ -15,13 +15,6 @@ A product should be documented to a minimum standard so that new engineers can b
 
 ## Requirements
 
-- [Product documentation MUST include a description of the product and what it is for](#product-documentation-must-include-a-description-of-the-product-and-what-it-is-for)
-- [Product documentation MUST include key architectural views](#product-documentation-must-include-key-architectural-views)
-- [Product documentation MUST include a decision log](#product-documentation-must-include-a-decision-log)
-- [Product documentation MUST include runbooks for expected tasks](#product-documentation-must-include-runbooks-for-expected-tasks)
-- [Product documentation MUST include information about observability](#product-documentation-must-include-information-about-observability)
-- [Product documentation MUST include build, release and deployment processes](#product-documentation-must-include-build%2C-release-and-deployment-processes)
-
 ### Product documentation MUST include a description of the product and what it is for
 
 The description should provide domain context to an engineer and link to product documentation, including:

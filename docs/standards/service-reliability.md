@@ -16,16 +16,6 @@ Home Office systems should be able to withstand failures during various circumst
 
 ## Requirement(s)
 
-- [Service reliability MUST be observable relative to defined service level expectations](#service-reliability-must-be-observable-relative-to-defined-service-level-expectations)
-- [Service MUST be tolerant to expected and unexpected failure of a data centre](#service-must-be-tolerant-to-expected-and-unexpected-failure-of-a-data-centre)
-- [Service MUST be tolerant to expected and unexpected failure of physical or virtualised hardware as well as network](#service-must-be-tolerant-to-expected-and-unexpected-failure-of-physical-or-virtualised-hardware-as-well-as-network)
-- [Service MUST be tolerant to expected and unexpected failure of upstream services such as databases](#service-must-be-tolerant-to-expected-and-unexpected-failure-of-upstream-services-such-as-databases)
-- [Service MUST be sized appropriately for normal operations and MUST be able to automatically scale as appropriate based on metrics](#service-must-be-sized-appropriately-for-normal-operations-and-must-be-able-to-automatically-scale-as-appropriate-based-on-metrics)
-- [Service MUST be able to handle requests to protect the overall service](#service-must-be-able-to-handle-requests-to-protect-the-overall-service)
-- [Service MUST be able to tolerate expected load](#service-must-be-able-to-tolerate-expected-load)
-- [Service MUST be able to tolerate expected stress](#service-must-be-able-to-tolerate-expected-stress)
-- [Service MUST be soak tested](#service-must-be-soak-tested)
-
 ### Service reliability MUST be observable relative to defined service level expectations
 
 Reliability expectations should be clear and baselined so that service level objectives (SLOs) can be defined for measures that can keep Home Office services reliable.

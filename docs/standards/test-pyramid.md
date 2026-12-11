@@ -21,12 +21,6 @@ So, adapt the pyramid based on project needs, considering complexity, time, risk
 
 ## Requirements
 
-- [You MUST prioritise early testing](#you-must-prioritise-early-testing).
-- [You MUST validate the integration of your components](#you-must-validate-the-integration-of-your-components). 
-- [You MUST automate where practical to do so](#you-must-automate-where-practical-to-do-so).
-- [You MUST avoid large numbers of end-to-end tests](#you-must-avoid-large-numbers-of-end-to-end-tests).
-- [You MUST capture metrics to provide evidence of the efficiency of your tests](#you-must-capture-metrics-to-provide-evidence-of-the-efficiency-of-your-tests).
-
 ### You MUST prioritise early testing
 
 Contract Tests (Lower Order Test):  The base of the pyramid is the widest, representing unit and contract tests.  These are low-level tests that verify the smallest testable parts of an application (units or components) in isolation. They must be fast to write / automate, execute, and provide quick feedback to developers, making them crucial for early bug detection.  A strong base of early testing is essential for a robust and maintainable codebase.

@@ -22,11 +22,6 @@ Infrastructure should be defined as code and treated in the same way as applicat
 
 ## Requirements
 
-- [Infrastructure definitions MUST be stored as code](#infrastructure-definitions-must-be-stored-as-code)
-- [Infrastructure definitions MUST be validated](#infrastructure-definitions-must-be-validated)
-- [Secrets MUST NOT be stored in infrastructure definitions](#secrets-must-not-be-stored-in-infrastructure-definitions)
-- [Source management best practices MUST be followed for infrastructure definitions](#source-management-best-practices-must-be-followed-for-infrastructure-definitions)
-
 ### Infrastructure definitions MUST be stored as code
 
 You must store your [Infrastructure as Code (IaC)](https://www.ibm.com/topics/infrastructure-as-code), and store it in a source code repository. Specifically, you should:
