@@ -3,13 +3,13 @@ import assert from "node:assert/strict";
 
 import extractRequirements from "../../../lib/filters/extractRequirements.js";
 
-test("extracts requirement links from a requirement section", () => {
+test("extracts requirement links from headings without a Markdown menu", () => {
   const html = `
     <h2>Requirements</h2>
-    <ul>
-      <li><a href="#r1">A requirement</a></li>
-      <li><a href="#r2">Another requirement</a></li>
-    </ul>
+    <h3 id="r1">A requirement</h3>
+    <p>Requirement description.</p>
+    <h3 id="r2">Another requirement</h3>
+    <p>Another description.</p>
   `;
 
   assert.deepEqual(extractRequirements(html), [
@@ -21,9 +21,8 @@ test("extracts requirement links from a requirement section", () => {
 test("matches requirement heading case-insensitively", () => {
   const html = `
     <h2>requirement details</h2>
-    <ul>
-      <li><a href="#req-1">First</a></li>
-    </ul>
+    <h3 id="req-1">First</h3>
+    <p>Description.</p>
   `;
 
   assert.deepEqual(extractRequirements(html), [

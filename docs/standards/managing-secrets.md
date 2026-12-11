@@ -25,15 +25,6 @@ Here are some examples of the secrets that this standard covers.
 
 ## Requirements
 
-- [Secrets MUST be generated in accordance with the Home Office Password Policy](#secrets-must-be-generated-in-accordance-with-the-home-office-password-policy)
-- [You MUST only store secrets in an approved secret management system](#you-must-only-store-secrets-in-an-approved-secret-management-system)
-- [You MUST proactively manage access to secrets](#you-must-proactively-manage-access-to-secrets)
-- [You MUST implement secret scanning](#you-must-implement-secret-scanning)
-- [You MUST ensure that secrets are not exported into monitoring systems](#you-must-ensure-that-secrets-are-not-exported-into-monitoring-systems)
-- [You MUST document how secrets are managed](#you-must-document-how-secrets-are-managed)
-- [You MUST monitor the usage of secrets to identify suspicious behaviour](#you-must-monitor-the-usage-of-secrets-to-identify-suspicious-behaviour)
-- [You MUST have a response plan ready to enact if you have an incident](#you-must-have-a-response-plan-ready-to-enact-if-you-have-an-incident)
-
 ### Secrets MUST be generated in accordance with the Home Office Password Policy
 
 Talk to your Home Office Cyber Security representative to ensure that the secrets you create and use are generated according to the Home Office Password Policy. This will ensure that they are suitable for their use case.

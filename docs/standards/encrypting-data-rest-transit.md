@@ -26,10 +26,6 @@ Data which is not encrypted appropriately introduces risks of unintentional expo
 
 ## Requirement(s)
 
-- [Data at rest MUST be encrypted](#data-at-rest-must-be-encrypted)
-- [Data in transit MUST be encrypted](#data-in-transit-must-be-encrypted)
-- [Cryptographic keys MUST be protected](#cryptographic-keys-must-be-protected)
-
 ### Data at rest MUST be encrypted
 
 All data at rest must be encrypted according to the Home Office Cryptography Policy and the Home Office Cryptography Standard.

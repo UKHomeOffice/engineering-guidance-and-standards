@@ -34,13 +34,6 @@ Monitoring infrastructure utilisation without also monitoring other signals of s
 
 ## Requirements
 
-- [Infrastructure MUST be observable relative to defined service level expectations](#infrastructure-must-be-observable-relative-to-defined-service-level-expectations)
-- [CPU utilisation MUST be observable](#cpu-utilisation-must-be-observable)
-- [Memory utilisation MUST be observable](#memory-utilisation-must-be-observable)
-- [Disk utilisation MUST be observable](#disk-utilisation-must-be-observable)
-- [Network utilisation MUST be observable](#network-utilisation-must-be-observable)
-- [Historical infrastructure monitoring metrics MUST be retained for analysis](#historical-infrastructure-monitoring-metrics-must-be-retained-for-analysis)
-
 ### Infrastructure MUST be observable relative to defined service level expectations
 
 Infrastructure utilisation should be baselined so that Service Level Objectives (SLOs) can be defined for infrastructure measures. This enables triggers for automated proactive measures.
