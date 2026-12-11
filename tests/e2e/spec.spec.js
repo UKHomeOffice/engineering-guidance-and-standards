@@ -9,6 +9,12 @@ test.describe("Front page loaded test", () => {
     await expect(page.getByRole('heading', { name: 'Standards', exact: true })).toHaveText(/Standards/);
     await expect(page.getByRole('heading', { name: 'Patterns', exact: true })).toHaveText(/Patterns/);
   });
+
+  test("site search returns matching pages", async ({ page }) => {
+    await page.goto(testing_params.TEST_ROOT_URL);
+    await page.getByRole("combobox", { name: "Search site" }).fill("Developer Testing");
+    await expect(page.getByRole("option", { name: /Developer Testing/ })).toBeVisible();
+  });
 });
 
 test.describe("Standards page loaded test", () => {
@@ -27,15 +33,13 @@ test.describe("Standard requirement cards", () => {
   test("menu links scroll to the requirement cards", async ({ page }) => {
     await page.goto(`${testing_params.TEST_ROOT_URL}/standards/developer-testing/`);
 
-    const cards = page.locator("ic-card-vertical");
-    await expect.poll(() => page.evaluate(() =>
-      Boolean(customElements.get("ic-card-vertical"))
-    )).toBe(true);
+    const cards = page.locator(".app-standard-requirement-card");
     await expect(cards).toHaveCount(6);
     await expect(cards.nth(0)).toHaveAttribute("id", "SEGAS-00013-R001");
     await expect(cards.nth(5)).toHaveAttribute("id", "SEGAS-00013-R006");
     await expect(cards.nth(0)).toContainText("You MUST test early and often");
     await expect(cards.nth(0)).toContainText("Writing tests early and often in a software development process");
+    await expect(page.locator(".app-standard-requirements-menu li").first()).toHaveCSS("list-style-type", "disc");
     const menuLink = page.locator('a[href="#you-must-test-early-and-often"]');
     await expect(menuLink).toHaveCount(1);
     await expect(page.locator("#you-must-test-early-and-often"))
@@ -59,6 +63,20 @@ test.describe("Standard requirement cards", () => {
     await expect(targetSection).toHaveCount(1);
     await menuLink.click();
     await expect(targetSection).toBeInViewport();
+  });
+});
+
+test.describe("Standard requirement cards without JavaScript", () => {
+  test.use({ javaScriptEnabled: false });
+
+  test("renders cards and links to them from the menu", async ({ page }) => {
+    await page.goto(`${testing_params.TEST_ROOT_URL}/standards/developer-testing/`);
+
+    const cards = page.locator(".app-standard-requirement-card");
+    await expect(cards).toHaveCount(6);
+    await expect(cards.first()).toContainText("You MUST test early and often");
+    await page.locator('a[href="#you-must-test-early-and-often"]').click();
+    await expect(cards.first()).toBeInViewport();
   });
 });
 

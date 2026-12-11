@@ -20,11 +20,6 @@ $_font-family: roboto, system-ui, sans-serif;
   font-weight: 400;
 }
 
-:root {
-  --ic-font-body-family: #{$_font-family};
-  --ic-font-heading-family: #{$_font-family};
-}
-
 html.govuk-template {
   background-color: #fff;
 }
@@ -150,10 +145,6 @@ body, .govuk-template__body {
   display: grid;
   gap: govuk-spacing(4);
   margin: govuk-spacing(6) 0;
-
-  ic-card-vertical {
-    display: block;
-  }
 }
 
 .app-standard-requirement-section {
@@ -165,18 +156,17 @@ body, .govuk-template__body {
   }
 }
 
-.app-standard-requirement-card__heading {
-  display: grid;
-  justify-items: start;
-  gap: govuk-spacing(2);
+.app-standard-requirement-card {
+  margin-bottom: 0;
+  background-color: govuk-colour("white");
 
-  .govuk-button {
-    justify-self: end;
-    margin-bottom: 0;
+  .govuk-summary-card__content {
+    padding-bottom: govuk-spacing(3);
   }
+}
 
-  h3,
+.app-standard-requirement-card__heading {
   p {
-    margin: 0;
+    margin-bottom: govuk-spacing(2);
   }
 }

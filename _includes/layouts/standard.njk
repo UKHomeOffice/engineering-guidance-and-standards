@@ -4,7 +4,7 @@
   {% set standardContent = content | extractRequirementCards(id) %}
   {% call appProseScope() %}
     {{ standardContent.before | safe }}
-    <ul class="govuk-list app-standard-requirements-menu">
+    <ul class="govuk-list govuk-list--bullet app-standard-requirements-menu">
       {% for requirement in standardContent.requirements %}
         <li><a class="govuk-link" href="{{ requirement.menuHref }}">{{ requirement.title }}</a></li>
       {% endfor %}
@@ -18,13 +18,15 @@
           tabindex="-1"
           class="app-standard-requirement-section"
         >
-          <ic-card-vertical id="{{ requirement.requirementId }}" full-width>
-            <div slot="heading" class="app-standard-requirement-card__heading">
-              <p class="govuk-caption-m app-standard-requirement-card__id">{{ requirement.requirementId }}</p>
-              <h3 id="{{ headingId }}" class="govuk-heading-m">{{ requirement.title }}</h3>
+          <div id="{{ requirement.requirementId }}" class="govuk-summary-card app-standard-requirement-card">
+            <div class="govuk-summary-card__content">
+              <div class="app-standard-requirement-card__heading">
+                <p class="govuk-caption-m app-standard-requirement-card__id">{{ requirement.requirementId }}</p>
+                <h3 id="{{ headingId }}" class="govuk-heading-m">{{ requirement.title }}</h3>
+              </div>
+              <div>{{ requirement.description | safe }}</div>
             </div>
-            <div slot="message">{{ requirement.description | safe }}</div>
-          </ic-card-vertical>
+          </div>
         </section>
       {% endfor %}
     </div>

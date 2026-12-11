@@ -36,7 +36,6 @@ export default async function(eleventyConfig) {
     // Pass assets through to final build directory
     eleventyConfig.addPassthroughCopy({ "docs/assets/logos": "assets/logos"});
     eleventyConfig.addPassthroughCopy({ "docs/assets/images": "assets/images"});
-    eleventyConfig.addPassthroughCopy({ "node_modules/@ukic/web-components/dist/core": "assets/icds/core"});
     // Register the plugins
     let govukPluginOptions = {
         icons: {
@@ -94,11 +93,7 @@ export default async function(eleventyConfig) {
                 ]
             }
         },
-        scripts: ['/assets/icds/core/core.esm.js'],
-        stylesheets: [
-            '/assets/icds/core/core.css',
-            '/styles/base.css'
-        ],
+        stylesheets: ['/styles/base.css'],
         templates: {
             searchIndex: true,
             tags: {title: "All page tags currently in use"}
