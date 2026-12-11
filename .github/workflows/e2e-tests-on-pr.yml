@@ -7,6 +7,7 @@ on:
   workflow_dispatch:
 
 permissions:
+  contents: read
   pull-requests: write
   checks: write
 
@@ -24,6 +25,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
 
       - name: Setup Node
         uses: actions/setup-node@v7.1.0
@@ -36,6 +39,12 @@ jobs:
 
       - name: Install
         run: npm ci --ignore-scripts
+
+      - name: Check new standard metadata
+        if: github.event_name == 'pull_request'
+        run: node scripts/check-new-standard-metadata.mjs "$BASE_SHA"
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
 
       - name: Run JS Unit Tests
         run: npm run test:unit

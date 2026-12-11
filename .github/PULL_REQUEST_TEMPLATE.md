@@ -30,4 +30,5 @@ e.g. [Writing a principle](https://engineering.homeoffice.gov.uk/standards/writi
     - Content does not refer to anti-fraud mechanisms
     - Content does not include sensitive business logic
 - [ ] Last updated date for content is correct
+- [ ] For a new standard, its owner, accountable role and approving governance group are recorded; for any standard, the recorded governance group's approval has been verified or is not yet assigned
 - [ ] All commits are signed with a key that can be verified by GitHub. [GitHub guidance on signing commits](https://docs.github.com/en/enterprise-cloud@latest/authentication/managing-commit-signature-verification/signing-commits)

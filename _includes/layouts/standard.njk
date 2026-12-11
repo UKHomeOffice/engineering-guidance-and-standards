@@ -1,5 +1,51 @@
 {% extends "layouts/content.njk" %}
 
+{% block pageMetadata %}{% endblock %}
+
+{% block contentMetadata %}
+  <dl class="govuk-summary-list app-standard-summary">
+    <div class="govuk-summary-list__row">
+      <dt class="govuk-summary-list__key">Last updated</dt>
+      <dd class="govuk-summary-list__value">{{ page.date | postDate }}</dd>
+    </div>
+    {% if (tags | filterTagList | length) %}
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Topics</dt>
+        <dd class="govuk-summary-list__value">
+          {% from "macros/tagList.njk" import tagList %}
+          <span class="tags">{{ tagList(tags, true) }}</span>
+        </dd>
+      </div>
+    {% endif %}
+    <div class="govuk-summary-list__row">
+      <dt class="govuk-summary-list__key">Owner</dt>
+      <dd class="govuk-summary-list__value">{{ standardMetadata.owner or "Not yet assigned" }}</dd>
+    </div>
+    <div class="govuk-summary-list__row">
+      <dt class="govuk-summary-list__key">Accountable role</dt>
+      <dd class="govuk-summary-list__value">{{ standardMetadata.accountableRole or "Not yet assigned" }}</dd>
+    </div>
+    <div class="govuk-summary-list__row">
+      <dt class="govuk-summary-list__key">Governance group</dt>
+      <dd class="govuk-summary-list__value">{{ standardMetadata.governanceGroup or "Not yet assigned" }}</dd>
+    </div>
+    <div class="govuk-summary-list__row">
+      <dt class="govuk-summary-list__key">Next review</dt>
+      <dd class="govuk-summary-list__value">{{ standardMetadata.nextReviewDate | formatReviewDate }}</dd>
+    </div>
+    <div class="govuk-summary-list__row">
+      <dt class="govuk-summary-list__key">Version</dt>
+      <dd class="govuk-summary-list__value">
+        {% if standardMetadata.version %}
+          <a class="govuk-link" href="{{ standardMetadata.version.url }}" target="_blank" rel="noopener">{{ standardMetadata.version.hash.slice(0, 12) }} (opens in a new tab)</a>
+        {% else %}
+          Unavailable
+        {% endif %}
+      </dd>
+    </div>
+  </dl>
+{% endblock %}
+
 {% block sidebar %}
   {{ navigationList(page.url, "Standards", collections.getAllStandardsOrderedByID) }}
   {{ super() }}

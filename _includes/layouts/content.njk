@@ -26,28 +26,35 @@
         {% endif %}
       </header>
 
-      <p class="govuk-body">
-        Last updated: {{ page.date | postDate }}
+      {% block pageMetadata %}
+        <p class="govuk-body">
+          Last updated: {{ page.date | postDate }}
 
-        {% if tags | length %}
-          {% from "macros/tagList.njk" import tagList %}
-          <br>
-          <span class="tags">Relates to (tags): {{ tagList(tags) }}</span>
-        {% endif %}
-      </p>
+          {% if tags | length %}
+            {% from "macros/tagList.njk" import tagList %}
+            <br>
+            <span class="tags">Relates to (tags): {{ tagList(tags) }}</span>
+          {% endif %}
+        </p>
+      {% endblock %}
 
       {{ appProseScope(content) if content }}
 
-      {% if gitHashPath %}
+      {% if standardMetadata %}
+        {% set versionPermalink = standardMetadata.version.url if standardMetadata.version %}
+      {% elif gitHashPath %}
+        {% set versionPermalink = gitHashPath + page.filePathStem + '.md' %}
+      {% endif %}
+      {% if versionPermalink %}
         <p class="govuk-body">
-          {% set githubPath = page.filePathStem + '.md' %}
-          <a class="govuk-link version-permalink" href="{{ gitHashPath }}{{githubPath}}" target="_blank" rel="noopener">
+          <a class="govuk-link version-permalink" href="{{ versionPermalink }}" target="_blank" rel="noopener">
             Content version permalink (GitHub) (opens in a new tab)
           </a>
         </p>
       {% endif %}
     </div>
     <div class="govuk-grid-column-one-third-from-desktop">
+      {% block contentMetadata %}{% endblock %}
       {% block sidebar %}
         {% from "macros/navigationList.njk" import navigationList %}
         {{ navigationList(page.url, "Engineering guidance and standards", homepageLinks) }}
