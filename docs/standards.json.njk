@@ -10,6 +10,12 @@ permalink: /standards.json
       "title": "{{ standard.data.title }}",
       "url": "{{ standard.url | prefixWithRoot(siteRoot) }}",
       "date": "{{ standard.data.date | isoDateOnly }}",
+      "owner": {{ standard.data.standardMetadata.owner | jsonStringify }},
+      "accountableRole": {{ standard.data.standardMetadata.accountableRole | jsonStringify }},
+      "governanceGroup": {{ standard.data.standardMetadata.governanceGroup | jsonStringify }},
+      "nextReviewDate": "{{ standard.data.standardMetadata.nextReviewDate }}",
+      "version": {{ (standard.data.standardMetadata.version.hash or null) | jsonStringify }},
+      "versionUrl": {{ (standard.data.standardMetadata.version.url or null) | jsonStringify }},
       "tags": {{ standard.data.tags | jsonStringify(2) | indent(6) }},
       "requirements": {{ standard.templateContent | extractRequirements | jsonStringify(2) | indent(6) }}
     }{% if not loop.last %},

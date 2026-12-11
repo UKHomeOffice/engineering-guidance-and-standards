@@ -61,4 +61,4 @@ jobs:
         run: npm run content-review:scan
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          REVIEW_WINDOW_DAYS: ${{ github.event_name == 'workflow_dispatch' && inputs.review_window_days || '730' }}
+          REVIEW_WINDOW_DAYS: ${{ github.event_name == 'workflow_dispatch' && inputs.review_window_days || '' }}

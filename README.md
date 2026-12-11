@@ -70,6 +70,17 @@ This repository includes a scheduled workflow to detect stale content and raise 
 - Triggered weekly (Monday 08:00 UTC), and manually using `workflow_dispatch`
 - Scans content under `docs/standards`, `docs/principles`, and `docs/patterns`
 - Uses page header metadata `date` to determine if a page is overdue for review
+- Standard pages show a next review date 730 days after their last update or formal review, matching the scheduled alert's default threshold. Scheduled alerts run weekly; manual overrides of the alert window do not change the displayed date.
+
+Standards record `owner`, `accountableRole` and `governanceGroup` in their front matter. Missing values on existing standards appear as "Not yet assigned"; new standards must supply them. Confirm the recorded governance group's approval during pull request review. The JSON export uses `null` for unknown values, while CSV uses empty cells.
+
+Each standard's version is the Git commit that last changed its source, including metadata-only changes. Its version link and content permalink point to that file on GitHub, while its canonical page URL remains unchanged. Builds require complete Git history for accurate versions. In local previews, uncommitted or untracked standards show the version as unavailable and omit the content permalink; CI fails if it cannot determine a version.
+
+To check the metadata of newly added standards locally, commit your changes and compare against a full base commit hash:
+
+```bash
+node scripts/check-new-standard-metadata.mjs <base-commit-hash>
+```
 
 ### Manual workflow inputs
 

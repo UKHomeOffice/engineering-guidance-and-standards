@@ -140,3 +140,40 @@ body, .govuk-template__body {
   display: inline-block;
   min-height: 24px;
 }
+
+.app-standard-summary {
+  display: block;
+
+  .govuk-summary-list__row {
+    display: block;
+    margin-bottom: govuk-spacing(3);
+  }
+
+  .govuk-summary-list__key,
+  .govuk-summary-list__value {
+    display: block;
+    width: auto;
+    padding: 0;
+  }
+
+  .govuk-summary-list__key {
+    margin-bottom: govuk-spacing(1);
+  }
+
+  .govuk-summary-list__value {
+    margin-bottom: govuk-spacing(3);
+  }
+}
+
+.app-topic-tag {
+  max-width: none;
+  margin: 0 5px 5px 0;
+  text-decoration: underline;
+  white-space: nowrap;
+}
+
+.govuk-summary-list .tags {
+  display: block;
+  overflow-x: auto;
+  padding-top: 3px;
+}

@@ -1,5 +1,6 @@
 import fs from "node:fs/promises";
 import path from "node:path";
+import { DEFAULT_REVIEW_WINDOW_DAYS } from "../../lib/standard-metadata.js";
 import { toPosixPath, isScannableContentFile, parsePageHeaderMetadata, calculateAgeDays, toPagePath, createReviewKey, mapTagsToGuildLabels } from "./helpers.js";
 
 export async function findMarkdownFiles(dirPath) {
@@ -20,7 +21,7 @@ export async function findMarkdownFiles(dirPath) {
 
 export async function scanRepository({
   repoRoot = process.cwd(),
-  reviewWindowDays = 730,
+  reviewWindowDays = DEFAULT_REVIEW_WINDOW_DAYS,
   siteRoot = "https://engineering.homeoffice.gov.uk",
   now = new Date(),
   buildIssuePayload

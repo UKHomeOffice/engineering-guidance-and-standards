@@ -23,6 +23,7 @@ information.
 - [A standard MUST have one or more Requirements](#a-standard-must-have-one-or-more-requirements)
 - [A standard MUST have Tags](#a-standard-must-have-tags)
 - [A standard MUST show when it was Last Updated](#a-standard-must-show-when-it-was-last-updated)
+- [A standard MUST identify its owner, accountable role and governance group](#a-standard-must-identify-its-owner%2C-accountable-role-and-governance-group)
 
 ### A standard MUST have an ID
 
@@ -81,6 +82,20 @@ Products and services are built to a standard and as time goes by standards evol
 ```yaml
 date: 2023-12-31
 ```
+
+The site calculates the next review date as 730 days after this date, matching the default content review alert. Update the date when the standard is amended or formally reviewed. The site also displays the Git commit that last changed the standard and links to that version; even metadata-only changes create a new version.
+
+### A standard MUST identify its owner, accountable role and governance group
+
+Record the team or person responsible for maintaining the standard, the role ultimately accountable for it, and the governance group that approved it in the pull request:
+
+```yaml
+owner: Example team
+accountableRole: Example accountable role
+governanceGroup: Example governance group
+```
+
+These values must be supplied for new standards. Existing standards with unknown values are shown as not yet assigned until maintainers provide accurate details. Reviewers must confirm that the recorded governance group approved the pull request; a GitHub team review request alone does not establish approval.
 ---
 
 ## Template

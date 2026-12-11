@@ -2,9 +2,9 @@
 eleventyExcludeFromCollections: true
 permalink: /standards.csv
 ---
-segasId,title,url,date,tags,requirement,requirementId
+segasId,title,url,date,tags,requirement,requirementId,owner,accountableRole,governanceGroup,nextReviewDate,version,versionUrl
 {% for standard in collections.getAllStandardsOrderedByID %}
 {% for requirement in (standard.templateContent | extractRequirements) %}
-{{ standard.data.id | escapeCsvCell }},{{ standard.data.title | escapeCsvCell }},{{ standard.url | prefixWithRoot(siteRoot) | escapeCsvCell }},{{ standard.data.date | isoDate | escapeCsvCell }},{{ standard.data.tags | join(',') | escapeCsvCell }},{{ requirement.title | escapeCsvCell }},{{ requirement.id | escapeCsvCell }}
+{{ standard.data.id | escapeCsvCell }},{{ standard.data.title | escapeCsvCell }},{{ standard.url | prefixWithRoot(siteRoot) | escapeCsvCell }},{{ standard.data.date | isoDate | escapeCsvCell }},{{ standard.data.tags | join(',') | escapeCsvCell }},{{ requirement.title | escapeCsvCell }},{{ requirement.id | escapeCsvCell }},{{ (standard.data.standardMetadata.owner or "") | escapeCsvCell }},{{ (standard.data.standardMetadata.accountableRole or "") | escapeCsvCell }},{{ (standard.data.standardMetadata.governanceGroup or "") | escapeCsvCell }},{{ standard.data.standardMetadata.nextReviewDate | escapeCsvCell }},{{ (standard.data.standardMetadata.version.hash or "") | escapeCsvCell }},{{ (standard.data.standardMetadata.version.url or "") | escapeCsvCell }}
 {% endfor %}
 {% endfor %}
