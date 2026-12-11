@@ -48,7 +48,7 @@
     "parse5": "8.1.1"
   },
   "devDependencies": {
-    "@axe-core/playwright": "4.14.0",
+    "@axe-core/playwright": "4.14.1",
     "@cfworker/json-schema": "4.1.6",
     "@playwright/test": "^1.65.1",
     "audit-ci": "^7.1.0",
