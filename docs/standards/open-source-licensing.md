@@ -3,7 +3,7 @@ layout: standard
 order: 1
 title: Open source licensing
 date: 2025-08-27
-id: S-004
+id: SEGAS-00004
 tags:
 - Source management
 ---

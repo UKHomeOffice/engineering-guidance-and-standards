@@ -3,7 +3,7 @@ layout: standard
 order: 1
 title: Managing the security of software dependencies
 date: 2023-09-08
-id: S-007
+id: SEGAS-00007
 tags:
   - Secure development
   - Software design

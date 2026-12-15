@@ -16,7 +16,7 @@ test("extracts requirement cards and menu links from requirement headings", () =
     <hr>
   `;
 
-  const result = extractRequirementCards(html, "S-008");
+  const result = extractRequirementCards(html, "SEGAS-00008");
 
   assert.equal(result.headingId, "requirements");
   assert.equal(result.requirements.length, 2);
@@ -44,7 +44,7 @@ test("generates menu links from requirement heading IDs instead of Markdown link
     <hr>
   `;
 
-  const result = extractRequirementCards(html, "S-001");
+  const result = extractRequirementCards(html, "SEGAS-00001");
 
   assert.equal(result.requirements[0].sectionId, "system-component");
   assert.equal(result.requirements[0].menuHref, "#system-component");
@@ -63,7 +63,7 @@ test("preserves content after the requirements for rendering after the cards", (
     <hr>
   `;
 
-  const result = extractRequirementCards(html, "S-008");
+  const result = extractRequirementCards(html, "SEGAS-00008");
 
   assert.match(result.after, /^<hr>/);
   assert.match(result.after, /<h2 id="template">Template<\/h2>/);
@@ -77,17 +77,19 @@ test("requires every requirement heading to have an ID", () => {
     <p>Description.</p>
   `;
 
-  assert.throws(() => extractRequirementCards(html, "S-008"), /needs a data-requirement-id attribute/);
+  assert.throws(() => extractRequirementCards(html, "SEGAS-00008"), /needs a data-requirement-id attribute/);
 });
 
-test("requires standard IDs to use the S-XXX format", () => {
+test("validates the standard ID range for three-digit requirement IDs", () => {
   const html = `
     <h2>Requirements</h2>
     <h3 id="first" data-requirement-id="A">First requirement</h3>
     <p>Description.</p>
   `;
 
-  assert.throws(() => extractRequirementCards(html, "SEGAS-00008"), /must use the S-000 format/);
+  assert.equal(extractRequirementCards(html, "SEGAS-00999").requirements[0].requirementId, "S-999-A");
+  assert.throws(() => extractRequirementCards(html, "SEGAS-01000"), /range SEGAS-00000 to SEGAS-00999/);
+  assert.throws(() => extractRequirementCards(html, "S-008"), /range SEGAS-00000 to SEGAS-00999/);
 });
 
 test("rejects invalid and duplicate requirement letters", () => {
@@ -97,7 +99,7 @@ test("rejects invalid and duplicate requirement letters", () => {
     <p>Description.</p>
     <hr>
   `;
-  assert.throws(() => extractRequirementCards(invalidLetter, "S-008"), /single uppercase letter from A to Z/);
+  assert.throws(() => extractRequirementCards(invalidLetter, "SEGAS-00008"), /single uppercase letter from A to Z/);
 
   const duplicateNumber = `
     <h2>Requirements</h2>
@@ -107,5 +109,5 @@ test("rejects invalid and duplicate requirement letters", () => {
     <p>Description.</p>
     <hr>
   `;
-  assert.throws(() => extractRequirementCards(duplicateNumber, "S-008"), /must be unique/);
+  assert.throws(() => extractRequirementCards(duplicateNumber, "SEGAS-00008"), /must be unique/);
 });

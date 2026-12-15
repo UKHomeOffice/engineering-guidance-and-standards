@@ -155,7 +155,7 @@ test.describe("Sidebar link to other standards loaded test", () => {
     await expect(page.locator("h1")).toContainText("Accessibility");
     // verify sidebar link exists
     await expect(page.locator("nav.x-govuk-sub-navigation h2").nth(0)).toContainText("Standards");
-    await page.locator("nav.x-govuk-sub-navigation li").getByText("S-004 - Open source licensing").click();
+    await page.locator("nav.x-govuk-sub-navigation li").getByText("SEGAS-00004 - Open source licensing").click();
     // check we reach the other standard page
     await expect(page.locator("h1")).toContainText("Open source licensing");
   });

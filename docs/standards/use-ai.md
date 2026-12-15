@@ -3,7 +3,7 @@ layout: standard
 order: 1
 title: Use AI
 date: 2026-03-20
-id: S-020
+id: SEGAS-00020
 tags:
   - Generative AI
   - Artificial intelligence (AI)

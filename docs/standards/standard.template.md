@@ -3,7 +3,7 @@ layout: standard
 order: 1
 title: Standard title
 date: 2023-12-31 # this should be the date that the content was most recently amended or formally reviewed
-id: S-000 # Set unique ID for standard
+id: SEGAS-00000 # Set unique ID for standard
 # use `tags: []` for no tags
 # Check https://ho-cto.github.io/engineering-guidance-and-standards/tags/ for existing tags
 # Note: tags must use sentence case capitalisation

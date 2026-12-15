@@ -3,7 +3,7 @@ layout: standard
 order: 1
 title: Collect DORA metrics
 date: 2025-11-14
-id: S-018
+id: SEGAS-00018
 tags:
   - Build, release and deploy
   - Infrastructure

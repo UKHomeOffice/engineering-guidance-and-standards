@@ -3,7 +3,7 @@ layout: standard
 order: 1
 title: Managing secrets
 date: 2023-08-08
-id: S-006
+id: SEGAS-00006
 tags:
 - Source management
 - Build, release and deploy

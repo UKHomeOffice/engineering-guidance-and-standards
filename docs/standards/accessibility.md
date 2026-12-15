@@ -3,7 +3,7 @@ layout: standard
 order: 1
 title: Accessibility
 date: 2025-08-13
-id: S-008
+id: SEGAS-00008
 tags:
   - Software design
   - Accessibility

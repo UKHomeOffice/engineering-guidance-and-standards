@@ -3,7 +3,7 @@ layout: standard
 order: 1
 title: Documenting an API
 date: 2025-03-21
-id: S-016
+id: SEGAS-00016
 tags:
   - Software design
   - API Design

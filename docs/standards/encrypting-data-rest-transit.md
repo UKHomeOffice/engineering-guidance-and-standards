@@ -3,7 +3,7 @@ layout: standard
 order: 1
 title: Encrypting data at rest and in transit
 date: 2023-09-08
-id: S-010
+id: SEGAS-00010
 tags:
   - Secure development
   - Encryption
