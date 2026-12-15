@@ -38,7 +38,7 @@ test("generates menu links from requirement heading IDs instead of Markdown link
   const html = `
     <h2>Requirement</h2>
     <ul><li><a href="#system%2C-component">System, component</a></li></ul>
-    <h3 id="system-component">System, component</h3>
+    <h3 id="system-component" data-requirement-id="R001">System, component</h3>
     <p>Description.</p>
     <hr>
   `;
@@ -50,21 +50,14 @@ test("generates menu links from requirement heading IDs instead of Markdown link
   assert.equal(result.requirements[0].description, "<p>Description.</p>");
 });
 
-test("generates unused numbers when an explicit number conflicts with heading order", () => {
+test("requires every requirement heading to have an ID", () => {
   const html = `
     <h2>Requirements</h2>
-    <h3 id="first" data-requirement-id="R002">First requirement</h3>
-    <p>Description.</p>
     <h3 id="second">Second requirement</h3>
     <p>Description.</p>
   `;
 
-  const result = extractRequirementCards(html, "SEGAS-00008");
-
-  assert.deepEqual(result.requirements.map(({ requirementId }) => requirementId), [
-    "SEGAS-00008-R002",
-    "SEGAS-00008-R003"
-  ]);
+  assert.throws(() => extractRequirementCards(html, "SEGAS-00008"), /needs a data-requirement-id attribute/);
 });
 
 test("rejects invalid and duplicate requirement numbers", () => {

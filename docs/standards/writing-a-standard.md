@@ -53,13 +53,13 @@ The requirements are the explicit expectations of the standard. Engineers need t
 
 There must be details on the context and justification of each requirement, as this provides clarity and will add the spirit to the letter of the law.
 
-Write each requirement as a level-three heading followed by its description and any supporting information. The site automatically generates the requirements menu and a separate card for each heading, in heading order. Do not add a manual menu list or card markup. To give a requirement a specific number, add a `data-requirement-id` attribute to its heading:
+Write each requirement as a level-three heading followed by its description and any supporting information. Every requirement heading MUST have a `data-requirement-id` attribute. The site automatically generates the requirements menu and a separate card for each heading. Do not add a manual menu list or card markup.
 
 ```md
 ### A standard MUST have an ID {data-requirement-id="R017"}
 ```
 
-The card ID will combine the standard ID and requirement number, for example `SEGAS-00001-R017`. Each number must use the format `R001` and be unique within the standard. If the attribute is omitted, a number is generated from the heading order. The attribute does not change the heading's link anchor.
+The card ID will combine the standard ID and requirement number, for example `SEGAS-00001-R017`. Each number must use the format `R001` and be unique within the standard. The site build will fail if a requirement ID is missing, invalid, or duplicated. The attribute does not change the heading's link anchor.
 
 ### A standard MUST have tags {data-requirement-id="R005"}
 

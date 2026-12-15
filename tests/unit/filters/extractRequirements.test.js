@@ -8,7 +8,7 @@ test("extracts requirement links from headings without a Markdown menu", () => {
     <h2>Requirements</h2>
     <h3 id="r1" data-requirement-id="R007">A requirement</h3>
     <p>Requirement description.</p>
-    <h3 id="r2">Another requirement</h3>
+    <h3 id="r2" data-requirement-id="R002">Another requirement</h3>
     <p>Another description.</p>
   `;
 
@@ -21,7 +21,7 @@ test("extracts requirement links from headings without a Markdown menu", () => {
 test("matches requirement heading case-insensitively", () => {
   const html = `
     <h2>requirement details</h2>
-    <h3 id="req-1">First</h3>
+    <h3 id="req-1" data-requirement-id="R001">First</h3>
     <p>Description.</p>
   `;
 
