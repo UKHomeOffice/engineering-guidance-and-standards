@@ -17,7 +17,7 @@ information.
 
 ## Requirement(s)
 
-### A standard MUST have an ID
+### A standard MUST have an ID {data-requirement-id="R001"}
 
 An unambiguous and unique identifier is needed for each standard. This provides clarity and can be helpful in communication. This must be included as part of the page metadata.
 
@@ -31,7 +31,7 @@ tags:
   - Example
 ```
 
-### A standard MUST have a title
+### A standard MUST have a title {data-requirement-id="R002"}
 
 A short meaningful name is helpful to reference in conversation. Don't include words like 'Standard', 'Principle', 'Pattern' or 'Guidance' where they are redundant. It must be provided in the page metadata which will form the heading on the page.
 
@@ -41,13 +41,13 @@ title: Writing a standard
 
 The filename must be the kebab-cased title so that the standard's url matches its title. E.g. `writing-a-standard.md`.  
 
-### A standard MUST have a description
+### A standard MUST have a description {data-requirement-id="R003"}
 
 An overview for each standard must be included.  This will add high level information about the collection of requirements that make up the standard. This section will be used as a rationale for the standard as a whole.
 
 It must be no longer than 2 paragraphs and make it very clear whether this standard is relevant to the reader. It will be the first paragraph in the markdown file following the metadata.
 
-### A standard MUST have one or more requirements
+### A standard MUST have one or more requirements {data-requirement-id="R004"}
 
 The requirements are the explicit expectations of the standard. Engineers need to know what to do to meet the standard and will clearly state what MUST apply.
 
@@ -61,7 +61,7 @@ Write each requirement as a level-three heading followed by its description and 
 
 The card ID will combine the standard ID and requirement number, for example `SEGAS-00001-R017`. Each number must use the format `R001` and be unique within the standard. If the attribute is omitted, a number is generated from the heading order. The attribute does not change the heading's link anchor.
 
-### A standard MUST have tags
+### A standard MUST have tags {data-requirement-id="R005"}
 
 We use tags as a means to link entities in the body of standards. From principles, through standards, to patterns and guidance. Tags should be based on the relevant domain to achieve this.
 
@@ -73,7 +73,7 @@ tags:
   - Security
 ```
 
-### A standard MUST show when it was last updated
+### A standard MUST show when it was last updated {data-requirement-id="R006"}
 
 Products and services are built to a standard and as time goes by standards evolve. Show the date the standard was last updated. The metadata needs to include the date in YYYY-MM-DD format (see below).
 

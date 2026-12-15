@@ -34,27 +34,27 @@ Monitoring infrastructure utilisation without also monitoring other signals of s
 
 ## Requirements
 
-### Infrastructure MUST be observable relative to defined service level expectations
+### Infrastructure MUST be observable relative to defined service level expectations {data-requirement-id="R001"}
 
 Infrastructure utilisation should be baselined so that Service Level Objectives (SLOs) can be defined for infrastructure measures. This enables triggers for automated proactive measures.
 
-### CPU utilisation MUST be observable
+### CPU utilisation MUST be observable {data-requirement-id="R002"}
 
 CPU utilisation by applications, services, systems or pods are to be monitored so that effective measures such as scaling out can be triggered in periods of saturation.
 
-### Memory utilisation MUST be observable
+### Memory utilisation MUST be observable {data-requirement-id="R003"}
 
 Memory utilisation by applications, services, systems or pods are to be monitored so that effective measures such as scaling out can be triggered in periods of saturation.
 
-### Disk utilisation MUST be observable
+### Disk utilisation MUST be observable {data-requirement-id="R004"}
 
 Disk utilisation by applications, services, systems or pods are to be monitored so that effective measures such as scaling out can be triggered in periods of saturation.
 
-### Network utilisation MUST be observable
+### Network utilisation MUST be observable {data-requirement-id="R005"}
 
 Network utilisation by applications, services, systems or pods are to be monitored so that effective measures such as scaling out can be triggered in periods of saturation.
 
-### Historical infrastructure monitoring metrics MUST be retained for analysis
+### Historical infrastructure monitoring metrics MUST be retained for analysis {data-requirement-id="R006"}
 
 In order to allow for trend analysis and capacity planning, infrastructure monitoring metrics must be retained for a time period appropriate to the usage profile of the service.
 
