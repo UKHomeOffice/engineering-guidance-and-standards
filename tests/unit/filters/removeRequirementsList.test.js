@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 
-import removeRequirementsList from "../../../lib/filters/removeRequirementsList.js";
+import removeRequirementsList, { splitStandardContent } from "../../../lib/filters/removeRequirementsList.js";
 
 test("removes the requirement links but keeps requirement content", () => {
   const html = `
@@ -32,4 +32,20 @@ test("places mobile navigation after the introduction and before the requirement
 
   assert.match(result, /<p>Introduction<\/p><nav aria-label="Requirements">Menu<\/nav><h2>Requirements<\/h2>/);
   assert.match(result, /<h3 id="r1">First<\/h3>/);
+});
+
+test("splits the introduction from the requirement details without losing content", () => {
+  const html = '<p>Introduction <a href="/info">info</a></p><h2>Requirements</h2><ul><li><a href="#r1">First</a></li></ul><h3 id="r1">First</h3>';
+  const parts = splitStandardContent(html);
+
+  assert.equal(parts.hasRequirements, true);
+  assert.match(parts.introduction, /<a href="\/info">info<\/a>/);
+  assert.match(parts.requirements, /<h2>Requirements<\/h2>/);
+  assert.match(parts.requirements, /<h3 id="r1">First<\/h3>/);
+  assert.doesNotMatch(parts.requirements, /href="#r1"/);
+});
+
+test("preserves the whole article when the requirements list is absent", () => {
+  const html = "<p>Introduction</p><h2>Requirements</h2><p>Details</p>";
+  assert.deepEqual(splitStandardContent(html), { introduction: html, requirements: "", hasRequirements: false });
 });

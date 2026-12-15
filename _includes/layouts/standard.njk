@@ -1,27 +1,10 @@
 {% extends "layouts/content.njk" %}
 
-{% block pageMetadata %}{% endblock %}
-
-{% block pageContent %}
+{% block content %}
   {% from "macros/requirementsNavigation.njk" import requirementsNavigation %}
-  {% set mobileNavigation %}
-    <div class="app-standard-requirements--mobile">
-      {{ requirementsNavigation(content | extractRequirements, "sub-navigation-heading-requirements-mobile") }}
-    </div>
-  {% endset %}
-  {{ appProseScope(content | removeRequirementsList(mobileNavigation)) if content }}
-{% endblock %}
-
-{% block sidebar %}
-  {% from "macros/requirementsNavigation.njk" import requirementsNavigation %}
+  {% set parts = content | splitStandardContent %}
   {% set requirements = content | extractRequirements %}
-  {% if requirements | length %}
-    <div class="app-standard-requirements--desktop">
-      {{ requirementsNavigation(requirements, "sub-navigation-heading-requirements") }}
-      <hr class="govuk-section-break app-standard-sidebar__divider">
-    </div>
-  {% endif %}
-  <hr class="govuk-section-break app-standard-sidebar__divider app-standard-requirements--mobile">
+  {% set metadata %}
   <dl class="govuk-summary-list app-standard-summary">
     <div class="govuk-summary-list__row">
       <dt class="govuk-summary-list__key">Last updated</dt>
@@ -63,4 +46,57 @@
       </dd>
     </div>
   </dl>
+  {% endset %}
+  {% set relatedContent %}{% include "layouts/shared/related.njk" %}{% endset %}
+  <div class="govuk-grid-row app-standard-layout">
+    <div class="govuk-grid-column-two-thirds-from-desktop app-standard-introduction{% if parts.hasRequirements %} app-standard-introduction--split{% endif %}">
+      <header class="app-document-header">
+        <h1 class="app-document-header__title govuk-heading-xl">
+          {% if id %}<span class="govuk-caption-xl">{{ id }}</span>{% endif %}
+          {{ title | smart }}
+        </h1>
+        {% if description %}
+          <p class="app-document-header__description govuk-body-l">{{ description | markdown("inline") }}</p>
+        {% endif %}
+      </header>
+      {% set introduction %}
+        {{ parts.introduction | safe }}
+        {% if parts.hasRequirements %}
+          <div class="app-standard-requirements--mobile">
+            {{ requirementsNavigation(requirements, "sub-navigation-heading-requirements-mobile") }}
+          </div>
+        {% endif %}
+      {% endset %}
+      {{ appProseScope(introduction) if content }}
+    </div>
+    <div class="govuk-grid-column-one-third-from-desktop app-standard-desktop-sidebar">
+      <div class="app-standard-sidebar">
+        {% if requirements | length %}
+          <div class="app-standard-requirements--desktop">
+            {{ requirementsNavigation(requirements, "sub-navigation-heading-requirements") }}
+            <hr class="govuk-section-break app-standard-sidebar__divider">
+          </div>
+        {% endif %}
+        {{ metadata | safe }}
+        {{ relatedContent | safe }}
+      </div>
+    </div>
+    <div class="govuk-grid-column-two-thirds-from-desktop app-standard-content">
+      {{ appProseScope(parts.requirements) if parts.requirements }}
+      {% if standardMetadata.version %}
+        <p class="govuk-body">
+          <a class="govuk-link version-permalink" href="{{ standardMetadata.version.url }}" target="_blank" rel="noopener">
+            Content version permalink (GitHub) (opens in a new tab)
+          </a>
+        </p>
+      {% endif %}
+    </div>
+    <div class="govuk-grid-column-one-third-from-desktop app-standard-mobile-sidebar">
+      <div class="app-standard-sidebar">
+        <hr class="govuk-section-break app-standard-sidebar__divider">
+        {{ metadata | safe }}
+        {{ relatedContent | replace('id="related-navigation-', 'id="mobile-related-navigation-') | replace('aria-labelledby="related-navigation-', 'aria-labelledby="mobile-related-navigation-') | safe }}
+      </div>
+    </div>
+  </div>
 {% endblock %}

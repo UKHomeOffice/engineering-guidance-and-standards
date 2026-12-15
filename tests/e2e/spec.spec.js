@@ -53,7 +53,7 @@ test.describe("Tag page loaded test", () => {
     await page.goto(testing_params.TEST_ROOT_URL);
     await page.getByText("Read our standards").click();
     await page.getByText("Accessibility").nth(0).click();
-    await page.locator(".tags").getByText("Accessibility").click();
+    await page.locator(".tags").getByRole("link", { name: "Accessibility", exact: true }).click();
     await expect(page.getByRole('heading', { name: /Pages tagged with ‘/ })).toHaveText(/Pages tagged with ‘Accessibility’/);
     await expect(page.getByRole('heading', { name: 'Accessibility', exact: true })).toBeVisible();
     await expect(page.getByRole('link', { name: 'Write effective documentation', exact: true })).toBeVisible();
@@ -65,7 +65,7 @@ test.describe("All tags page loaded test", () => {
     await page.goto(testing_params.TEST_ROOT_URL);
     await page.getByText("Read our standards").click();
     await page.getByText("Accessibility").nth(0).click();
-    await page.locator(".tags").getByText("Accessibility").click();
+    await page.locator(".tags").getByRole("link", { name: "Accessibility", exact: true }).click();
     await expect(page.getByRole('heading', { name: /Pages tagged with ‘/ })).toHaveText(/Pages tagged with ‘Accessibility’/);
     await expect(page.locator("h1")).toContainText("Pages tagged with ‘Accessibility’");
     await expect(page.getByText('See all tags')).toContainText("See all tags");
@@ -94,12 +94,13 @@ test.describe("Requirements sidebar navigation", () => {
     await page.goto(`${testing_params.TEST_ROOT_URL}/standards/developer-testing/`);
     const menu = page.locator("nav[aria-labelledby='sub-navigation-heading-requirements-mobile']");
     const desktopMenu = page.locator("nav[aria-labelledby='sub-navigation-heading-requirements']");
-    const article = page.locator(".app-prose-scope");
-    const introduction = article.getByText("Testing code forms part of the core of developing code.", { exact: false });
+    const introductionScope = page.locator(".app-standard-introduction .app-prose-scope");
+    const article = page.locator(".app-standard-content .app-prose-scope");
+    const introduction = introductionScope.getByText("Testing code forms part of the core of developing code.", { exact: false });
     const requirementHeading = article.getByRole("heading", { name: "Requirement(s)", exact: true });
-    const metadata = page.locator(".app-standard-summary");
+    const metadata = page.locator(".app-standard-mobile-sidebar .app-standard-summary");
     const permalink = page.locator(".version-permalink");
-    const divider = page.locator(".app-standard-sidebar > .app-standard-sidebar__divider");
+    const divider = page.locator(".app-standard-mobile-sidebar .app-standard-sidebar__divider");
     const link = menu.getByRole("link", { name: "You MUST test early and often", exact: true });
 
     await expect(menu).toBeVisible();
@@ -107,7 +108,7 @@ test.describe("Requirements sidebar navigation", () => {
     await expect(menu.getByRole("link")).toHaveCount(6);
     await expect(divider).toBeVisible();
     await expect(divider).toHaveCSS("border-top-color", "rgb(115, 34, 130)");
-    await expect(article.locator("hr:has(+ .app-standard-requirements--mobile)")).toBeHidden();
+    await expect(introductionScope.locator("hr:has(+ .app-standard-requirements--mobile)")).toBeHidden();
     const bodyFontSize = await introduction.evaluate(element => getComputedStyle(element).fontSize);
     const headingFontSize = await article.locator("h3").first().evaluate(element => getComputedStyle(element).fontSize);
     await expect(link).toHaveCSS("font-size", bodyFontSize);
@@ -140,9 +141,9 @@ test.describe("Requirements sidebar navigation", () => {
       await page.setViewportSize({ width, height: 800 });
       await page.goto(`${testing_params.TEST_ROOT_URL}/standards/developer-testing/`);
 
-      const article = page.locator(".app-prose-scope");
+      const article = page.locator(".app-standard-content .app-prose-scope");
       const permalink = page.locator(".version-permalink");
-      const divider = page.locator(".app-standard-sidebar > .app-standard-sidebar__divider");
+      const divider = page.locator(".app-standard-mobile-sidebar .app-standard-sidebar__divider");
       await expect(permalink).toBeVisible();
       await expect(divider).toBeVisible();
 
@@ -151,6 +152,38 @@ test.describe("Requirements sidebar navigation", () => {
       const dividerBox = await divider.boundingBox();
       expect(dividerBox.y - (permalinkBox.y + permalinkBox.height))
         .toBeCloseTo(permalinkBox.y - (articleBox.y + articleBox.height), 0);
+    });
+  }
+
+  for (const width of [320, 1280]) {
+    test(`tabs from the introduction through the requirements at ${width}px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto(`${testing_params.TEST_ROOT_URL}/standards/accessibility/`);
+      const introductionLink = page.locator(".app-standard-introduction").getByRole("link", { name: "Home Office Accessibility Standard", exact: true });
+      const menu = page.locator(width < 980 ? ".app-standard-requirements--mobile nav" : ".app-standard-requirements--desktop nav");
+      const requirementLink = menu.getByRole("link", { name: "Products MUST be developed to meet the Home Office Accessibility Standard", exact: true });
+      await introductionLink.focus();
+      await page.keyboard.press("Tab");
+      await expect(requirementLink).toBeFocused();
+      await page.keyboard.press("Shift+Tab");
+      await expect(introductionLink).toBeFocused();
+      await page.keyboard.press("Tab");
+      await page.keyboard.press("Enter");
+      await expect(page).toHaveURL(/#products-must-be-developed-to-meet-the-home-office-accessibility-standard$/);
+      await expect(page.locator("#products-must-be-developed-to-meet-the-home-office-accessibility-standard")).toBeInViewport();
+
+      await page.goto(`${testing_params.TEST_ROOT_URL}/standards/developer-testing/`);
+      const links = page.locator(width < 980 ? ".app-standard-requirements--mobile nav a" : ".app-standard-requirements--desktop nav a");
+      await links.first().focus();
+      for (let index = 1; index < await links.count(); index++) {
+        await page.keyboard.press("Tab");
+        await expect(links.nth(index)).toBeFocused();
+      }
+      await page.keyboard.press("Tab");
+      const nextLink = width < 980
+        ? page.locator(".version-permalink")
+        : page.locator(".app-standard-desktop-sidebar .app-topic-tag").first();
+      await expect(nextLink).toBeFocused();
     });
   }
 });
@@ -189,7 +222,7 @@ test.describe("Related links", () => {
     await page.getByText("Read our standards").click();
     await page.getByText("Infrastructure utilisation monitoring").click();
     // Use the related link
-    await page.locator(".x-govuk-related-navigation a").getByText("Monitor and measure proactively").click();
+    await page.getByRole("link", { name: "Monitor and measure proactively", exact: true }).click();
     await expect(page.locator("h1")).toContainText("Monitor and measure proactively");
   });
 });
