@@ -143,53 +143,8 @@ body, .govuk-template__body {
 
 .app-standard-layout {
   @include govuk-media-query($from: desktop) {
-    display: grid;
-    grid-template-columns: 2fr 1fr;
-
-    .app-standard-introduction,
-    .app-standard-content,
-    .app-standard-desktop-sidebar {
-      width: auto;
-      float: none;
-    }
-
-    .app-standard-introduction {
-      grid-column: 1;
-      grid-row: 1;
-    }
-
-    .app-standard-content {
-      grid-column: 1;
-      grid-row: 2;
-    }
-
-    .app-standard-desktop-sidebar {
-      grid-column: 2;
-      grid-row: 1 / 3;
-    }
+    display: flex;
   }
-}
-
-.app-standard-desktop-sidebar {
-  display: none;
-
-  @include govuk-media-query($from: desktop) {
-    display: block;
-  }
-}
-
-.app-standard-mobile-sidebar {
-  @include govuk-media-query($from: desktop) {
-    display: none;
-  }
-}
-
-.app-standard-introduction--split .app-prose-scope {
-  margin-bottom: 0;
-}
-
-.app-standard-introduction--split .app-prose-scope > hr:has(+ .app-standard-requirements--mobile) {
-  @include govuk-responsive-margin(8, "bottom");
 }
 
 .app-standard-sidebar {

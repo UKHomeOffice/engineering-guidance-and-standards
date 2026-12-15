@@ -53,11 +53,11 @@ test.describe("JSON exports validate against their schemas", () => {
         else expect(standard.versionUrl).toContain(`/blob/${hash}/docs/standards/accessibility.md`);
 
         await page.goto(`${root}/standards/accessibility/`);
-        const metadata = page.locator(".app-standard-desktop-sidebar .govuk-summary-list");
+        const metadata = page.locator(".govuk-summary-list");
         const lastUpdated = DateTime.fromJSDate(source.date).toFormat("d MMMM yyyy");
         const lastUpdatedRow = metadata.locator(".govuk-summary-list__row").filter({ hasText: "Last updated" });
         await expect(lastUpdatedRow).toContainText(lastUpdated);
-        await expect(metadata.getByText("Last updated", { exact: true })).toHaveCount(1);
+        await expect(page.getByText("Last updated", { exact: true })).toHaveCount(1);
         const topics = metadata.locator(".govuk-summary-list__row").filter({ hasText: "Topics" });
         await expect(topics.getByRole("link", { name: "Accessibility", exact: true })).toHaveClass(/govuk-tag/);
         await expect(topics.getByRole("link", { name: "Accessibility", exact: true })).toHaveAttribute("href", "/tags/accessibility/");
@@ -99,7 +99,7 @@ test.describe("JSON exports validate against their schemas", () => {
     test("complete standard sidebar sticks after scrolling and stops before the footer", async ({ page }) => {
         await page.setViewportSize({ width: 1280, height: 900 });
         await page.goto(`${testing_params.TEST_ROOT_URL}/standards/developer-testing/`);
-        const sidebar = page.locator(".app-standard-desktop-sidebar .app-standard-sidebar");
+        const sidebar = page.locator(".app-standard-sidebar");
         const summary = sidebar.locator(".govuk-summary-list");
         const menu = sidebar.locator("nav[aria-labelledby='sub-navigation-heading-requirements']");
         const relatedLink = sidebar.getByRole("link", { name: "Write maintainable, reusable and evolutionary code", exact: true });
@@ -118,8 +118,9 @@ test.describe("JSON exports validate against their schemas", () => {
         await expect(relatedLink).toBeVisible();
         await expect(sidebar.locator("nav[aria-labelledby='sub-navigation-heading-standards']")).toHaveCount(0);
         await expect(sidebar.locator("nav[aria-labelledby='sub-navigation-heading-engineering-guidance-and-standards']")).toHaveCount(0);
-        await expect(page.locator("nav[aria-labelledby='sub-navigation-heading-requirements-mobile']")).toBeHidden();
-        await expect(page.locator(".app-standard-content #you-must-test-early-and-often")).toBeVisible();
+        const mainContent = page.locator(".govuk-grid-column-two-thirds-from-desktop .app-prose-scope");
+        await expect(mainContent.locator("nav[aria-labelledby='sub-navigation-heading-requirements-mobile']")).toBeHidden();
+        await expect(mainContent.locator("#you-must-test-early-and-often")).toBeVisible();
         const menuBox = await menu.boundingBox();
         const summaryBox = await summary.boundingBox();
         expect(menuBox.y + menuBox.height).toBeLessThanOrEqual(summaryBox.y);
@@ -159,7 +160,7 @@ test.describe("JSON exports validate against their schemas", () => {
     test("a sidebar taller than the viewport remains accessible before the footer", async ({ page }) => {
         await page.setViewportSize({ width: 1280, height: 600 });
         await page.goto(`${testing_params.TEST_ROOT_URL}/standards/use-ai/`);
-        const sidebar = page.locator(".app-standard-desktop-sidebar .app-standard-sidebar");
+        const sidebar = page.locator(".app-standard-sidebar");
         const initialBox = await sidebar.boundingBox();
         expect(initialBox.height).toBeGreaterThan(600);
 
@@ -173,9 +174,9 @@ test.describe("JSON exports validate against their schemas", () => {
     test("long topic tags stay on one line without overflowing a narrow page", async ({ page }) => {
         await page.setViewportSize({ width: 320, height: 800 });
         await page.goto(`${testing_params.TEST_ROOT_URL}/standards/use-ai/`);
-        await expect(page.locator(".app-standard-mobile-sidebar .app-standard-sidebar")).toHaveCSS("position", "static");
+        await expect(page.locator(".app-standard-sidebar")).toHaveCSS("position", "static");
         const tag = page.getByRole("link", { name: "Developed with assistance from Copilot", exact: true });
-        const summaryFontSize = await page.locator(".app-standard-mobile-sidebar .app-standard-summary").evaluate(element => getComputedStyle(element).fontSize);
+        const summaryFontSize = await page.locator(".app-standard-summary").evaluate(element => getComputedStyle(element).fontSize);
         await expect(tag).toHaveCSS("font-size", summaryFontSize);
         await expect(tag).toHaveCSS("white-space", "nowrap");
         await expect(tag).toHaveCSS("max-width", "none");
