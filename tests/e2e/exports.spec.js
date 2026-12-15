@@ -63,8 +63,6 @@ test.describe("JSON exports validate against their schemas", () => {
         await expect(topics.getByRole("link", { name: "Accessibility", exact: true })).toHaveAttribute("href", "/tags/accessibility/");
         await expect(topics.getByRole("link", { name: "Accessibility", exact: true })).toHaveCSS("background-color", "rgb(210, 226, 241)");
         await expect(topics.getByRole("link", { name: "Accessibility", exact: true })).toHaveCSS("white-space", "nowrap");
-        const summaryFontSize = await metadata.evaluate(element => getComputedStyle(element).fontSize);
-        await expect(topics.getByRole("link", { name: "Accessibility", exact: true })).toHaveCSS("font-size", summaryFontSize);
         await expect(metadata).toContainText(source.owner ?? "Not yet assigned");
         await expect(metadata).toContainText(source.accountableRole ?? "Not yet assigned");
         await expect(metadata).toContainText(source.governanceGroup ?? "Not yet assigned");
@@ -96,88 +94,25 @@ test.describe("JSON exports validate against their schemas", () => {
         await expect(page.locator(".version-permalink")).toBeVisible();
     });
 
-    test("complete standard sidebar sticks after scrolling and stops before the footer", async ({ page }) => {
+    test("standard summary appears in the sidebar above the standards menu", async ({ page }) => {
         await page.setViewportSize({ width: 1280, height: 900 });
-        await page.goto(`${testing_params.TEST_ROOT_URL}/standards/developer-testing/`);
-        const sidebar = page.locator(".app-standard-sidebar");
+        await page.goto(`${testing_params.TEST_ROOT_URL}/standards/accessibility/`);
+        const sidebar = page.locator(".govuk-grid-column-one-third-from-desktop");
         const summary = sidebar.locator(".govuk-summary-list");
-        const menu = sidebar.locator("nav[aria-labelledby='sub-navigation-heading-requirements']");
-        const relatedLink = sidebar.getByRole("link", { name: "Write maintainable, reusable and evolutionary code", exact: true });
+        const menu = sidebar.locator("nav[aria-labelledby='sub-navigation-heading-standards']");
         await expect(summary).toBeVisible();
         await expect(menu).toBeVisible();
-        await expect(page.locator("nav[aria-labelledby='sub-navigation-heading-requirements-mobile']")).toBeHidden();
-        await expect(sidebar).toHaveCSS("position", "sticky");
-        await expect(sidebar).toHaveCSS("overflow-y", "visible");
-        await expect(summary).toHaveCSS("font-size", "16px");
-        await expect(menu).toHaveCSS("font-size", "16px");
-        const summaryLineHeight = await summary.evaluate(element => getComputedStyle(element).lineHeight);
-        await expect(summary.locator(".app-topic-tag").first()).toHaveCSS("line-height", summaryLineHeight);
-        await expect(relatedLink).toHaveCSS("line-height", summaryLineHeight);
-        await expect(menu.getByRole("link", { name: "You MUST test early and often", exact: true }))
-            .toHaveAttribute("href", "#you-must-test-early-and-often");
-        await expect(relatedLink).toBeVisible();
-        await expect(sidebar.locator("nav[aria-labelledby='sub-navigation-heading-standards']")).toHaveCount(0);
-        await expect(sidebar.locator("nav[aria-labelledby='sub-navigation-heading-engineering-guidance-and-standards']")).toHaveCount(0);
-        const mainContent = page.locator(".govuk-grid-column-two-thirds-from-desktop .app-prose-scope");
-        await expect(mainContent.locator("nav[aria-labelledby='sub-navigation-heading-requirements-mobile']")).toBeHidden();
-        await expect(mainContent.locator("#you-must-test-early-and-often")).toBeVisible();
-        const menuBox = await menu.boundingBox();
         const summaryBox = await summary.boundingBox();
-        expect(menuBox.y + menuBox.height).toBeLessThanOrEqual(summaryBox.y);
-        const updatedRow = summary.locator(".govuk-summary-list__row").filter({ hasText: "Last updated" });
-        const divider = sidebar.locator(".app-standard-requirements--desktop .app-standard-sidebar__divider");
-        await expect(divider).toHaveCSS("border-top-color", "rgb(115, 34, 130)");
-        await expect(divider).toHaveCSS("border-top-width", "2px");
-        await expect(updatedRow).toHaveCSS("border-top-width", "0px");
-        await expect(summary.locator(".govuk-summary-list__row").last()).toHaveCSS("border-bottom-width", "0px");
-        await expect(summary.locator(".govuk-summary-list__row").nth(1)).toHaveCSS("border-bottom-width", "1px");
-        const dividerBox = await divider.boundingBox();
-        const updatedRowBox = await updatedRow.boundingBox();
-        expect(updatedRowBox.y - (dividerBox.y + dividerBox.height)).toBe(10);
-        const versionBox = await summary.locator(".govuk-summary-list__row").last().boundingBox();
-        const relatedBox = await sidebar.locator(".app-standard-summary + .x-govuk-related-navigation").boundingBox();
-        expect(relatedBox.y - (versionBox.y + versionBox.height)).toBe(15);
-        const labelBox = await updatedRow.locator("dt").boundingBox();
-        const valueBox = await updatedRow.locator("dd").boundingBox();
-        expect(valueBox.y).toBe(labelBox.y);
-        expect(valueBox.x).toBeGreaterThan(labelBox.x + labelBox.width);
+        const menuBox = await menu.boundingBox();
         const headingBox = await page.locator("h1").boundingBox();
-        const sidebarBox = await sidebar.boundingBox();
-        expect(sidebarBox.x).toBeGreaterThan(headingBox.x + headingBox.width);
-        expect(sidebarBox.y).toBeGreaterThan(15);
-
-        await page.evaluate(() => window.scrollTo(0, 600));
-        const scrolledSidebarBox = await sidebar.boundingBox();
-        expect(scrolledSidebarBox.y).toBe(15);
-        expect(scrolledSidebarBox.x).toBe(sidebarBox.x);
-
-        await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
-        const bottomSidebarBox = await sidebar.boundingBox();
-        const footerBox = await page.locator(".govuk-footer").boundingBox();
-        expect(bottomSidebarBox.y + bottomSidebarBox.height).toBeLessThanOrEqual(footerBox.y);
-    });
-
-    test("a sidebar taller than the viewport remains accessible before the footer", async ({ page }) => {
-        await page.setViewportSize({ width: 1280, height: 600 });
-        await page.goto(`${testing_params.TEST_ROOT_URL}/standards/use-ai/`);
-        const sidebar = page.locator(".app-standard-sidebar");
-        const initialBox = await sidebar.boundingBox();
-        expect(initialBox.height).toBeGreaterThan(600);
-
-        await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
-        const sidebarBox = await sidebar.boundingBox();
-        const footerBox = await page.locator(".govuk-footer").boundingBox();
-        expect(sidebarBox.y + sidebarBox.height).toBeLessThanOrEqual(footerBox.y);
-        await expect(sidebar.getByText("Version", { exact: true })).toBeInViewport();
+        expect(summaryBox.x).toBeGreaterThan(headingBox.x + headingBox.width);
+        expect(summaryBox.y + summaryBox.height).toBeLessThanOrEqual(menuBox.y);
     });
 
     test("long topic tags stay on one line without overflowing a narrow page", async ({ page }) => {
         await page.setViewportSize({ width: 320, height: 800 });
         await page.goto(`${testing_params.TEST_ROOT_URL}/standards/use-ai/`);
-        await expect(page.locator(".app-standard-sidebar")).toHaveCSS("position", "static");
         const tag = page.getByRole("link", { name: "Developed with assistance from Copilot", exact: true });
-        const summaryFontSize = await page.locator(".app-standard-summary").evaluate(element => getComputedStyle(element).fontSize);
-        await expect(tag).toHaveCSS("font-size", summaryFontSize);
         await expect(tag).toHaveCSS("white-space", "nowrap");
         await expect(tag).toHaveCSS("max-width", "none");
         expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);

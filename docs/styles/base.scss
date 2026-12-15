@@ -141,99 +141,12 @@ body, .govuk-template__body {
   min-height: 24px;
 }
 
-.app-standard-layout {
-  @include govuk-media-query($from: desktop) {
-    display: flex;
-  }
-}
-
-.app-standard-sidebar {
-  @include govuk-media-query($from: desktop) {
-    position: sticky;
-    top: govuk-spacing(3);
-  }
-
-  .x-govuk-related-navigation__link {
-    line-height: 1.25;
-  }
-}
-
-.app-requirements-navigation {
-  .x-govuk-sub-navigation__section-item {
-    margin-bottom: 0;
-    padding: 2px 0;
-  }
-}
-
-.app-standard-requirements--desktop {
-  display: none;
-
-  @include govuk-media-query($from: desktop) {
-    display: block;
-  }
-
-  .x-govuk-sub-navigation__section {
-    margin-bottom: 0;
-  }
-}
-
-.app-standard-requirements--mobile {
-  @include govuk-media-query($from: desktop) {
-    display: none;
-  }
-}
-
-@include govuk-media-query($until: desktop) {
-  .app-standard-layout .app-prose-scope > hr:has(+ .app-standard-requirements--mobile) {
-    display: none;
-  }
-
-  .app-standard-requirements--mobile .x-govuk-sub-navigation,
-  .app-standard-sidebar .app-standard-summary,
-  .app-standard-sidebar .x-govuk-related-navigation__link {
-    @include govuk-font(19);
-  }
-
-  .app-standard-requirements--mobile .x-govuk-related-navigation__main-heading,
-  .app-standard-sidebar .x-govuk-related-navigation__main-heading {
-    @include govuk-font(24, $weight: bold);
-  }
-
-  .app-standard-requirements--mobile .x-govuk-sub-navigation__section-item {
-    padding: govuk-spacing(1) 0;
-  }
-
-  .app-standard-layout:has(.version-permalink) .app-standard-sidebar > .app-standard-sidebar__divider {
-    @include govuk-responsive-margin(8, "top");
-  }
-}
-
-.app-standard-sidebar__divider {
-  border-top: 2px solid govuk-functional-colour(brand);
-  margin: govuk-spacing(3) 0 govuk-spacing(2);
-}
-
 .app-standard-summary {
   display: block;
-  @include govuk-font(16);
-  margin-bottom: govuk-spacing(3);
 
   .govuk-summary-list__row {
-    display: grid;
-    grid-template-columns: minmax(0, 40%) minmax(0, 1fr);
-    column-gap: govuk-spacing(2);
-    margin-bottom: govuk-spacing(1);
-    padding-bottom: govuk-spacing(1);
-  }
-
-  .govuk-summary-list__row:first-child {
-    border-top: 0;
-  }
-
-  .govuk-summary-list__row:last-child {
-    border-bottom: 0;
-    margin-bottom: 0;
-    padding-bottom: 0;
+    display: block;
+    margin-bottom: govuk-spacing(3);
   }
 
   .govuk-summary-list__key,
@@ -241,17 +154,14 @@ body, .govuk-template__body {
     display: block;
     width: auto;
     padding: 0;
-    margin: 0;
-    overflow-wrap: anywhere;
   }
 
-  .app-standard-summary__topics .govuk-summary-list__value {
-    grid-column: 1 / -1;
+  .govuk-summary-list__key {
+    margin-bottom: govuk-spacing(1);
   }
 
-  .app-topic-tag {
-    font-size: inherit;
-    line-height: inherit;
+  .govuk-summary-list__value {
+    margin-bottom: govuk-spacing(3);
   }
 }
 

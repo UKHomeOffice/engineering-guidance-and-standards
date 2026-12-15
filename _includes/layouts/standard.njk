@@ -2,33 +2,14 @@
 
 {% block pageMetadata %}{% endblock %}
 
-{% block pageContent %}
-  {% from "macros/requirementsNavigation.njk" import requirementsNavigation %}
-  {% set mobileNavigation %}
-    <div class="app-standard-requirements--mobile">
-      {{ requirementsNavigation(content | extractRequirements, "sub-navigation-heading-requirements-mobile") }}
-    </div>
-  {% endset %}
-  {{ appProseScope(content | removeRequirementsList(mobileNavigation)) if content }}
-{% endblock %}
-
-{% block sidebar %}
-  {% from "macros/requirementsNavigation.njk" import requirementsNavigation %}
-  {% set requirements = content | extractRequirements %}
-  {% if requirements | length %}
-    <div class="app-standard-requirements--desktop">
-      {{ requirementsNavigation(requirements, "sub-navigation-heading-requirements") }}
-      <hr class="govuk-section-break app-standard-sidebar__divider">
-    </div>
-  {% endif %}
-  <hr class="govuk-section-break app-standard-sidebar__divider app-standard-requirements--mobile">
+{% block contentMetadata %}
   <dl class="govuk-summary-list app-standard-summary">
     <div class="govuk-summary-list__row">
       <dt class="govuk-summary-list__key">Last updated</dt>
       <dd class="govuk-summary-list__value">{{ page.date | postDate }}</dd>
     </div>
     {% if (tags | filterTagList | length) %}
-      <div class="govuk-summary-list__row app-standard-summary__topics">
+      <div class="govuk-summary-list__row">
         <dt class="govuk-summary-list__key">Topics</dt>
         <dd class="govuk-summary-list__value">
           {% from "macros/tagList.njk" import tagList %}
@@ -63,4 +44,9 @@
       </dd>
     </div>
   </dl>
+{% endblock %}
+
+{% block sidebar %}
+  {{ navigationList(page.url, "Standards", collections.getAllStandardsOrderedByID) }}
+  {{ super() }}
 {% endblock %}

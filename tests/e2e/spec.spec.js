@@ -77,82 +77,19 @@ test.describe("All tags page loaded test", () => {
   });
 });
 
-test.describe("Requirements sidebar navigation", () => {
-  test("jumps to a requirement on the current standard", async ({ page }) => {
-    await page.goto(`${testing_params.TEST_ROOT_URL}/standards/accessibility/`);
-    const requirementLink = page.locator("nav[aria-labelledby='sub-navigation-heading-requirements']")
-      .getByRole("link", { name: "Products MUST be developed to meet the Home Office Accessibility Standard", exact: true });
-
-    await requirementLink.click();
-
-    await expect(page).toHaveURL(/#products-must-be-developed-to-meet-the-home-office-accessibility-standard$/);
-    await expect(page.locator("#products-must-be-developed-to-meet-the-home-office-accessibility-standard")).toBeInViewport();
+test.describe("Sidebar link to other standards loaded test", () => {
+  test("finds a sidebar link to another standard when viewing a standard", async ({ page }) => {
+    await page.goto(testing_params.TEST_ROOT_URL);
+    await page.getByText("Read our standards").click();
+    await page.getByText("Accessibility").nth(0).click();
+    // reach the first standard page
+    await expect(page.locator("h1")).toContainText("Accessibility");
+    // verify sidebar link exists
+    await expect(page.locator("nav.x-govuk-sub-navigation h2").nth(0)).toContainText("Standards");
+    await page.locator("nav.x-govuk-sub-navigation li").getByText("SEGAS-00004 - Open source licensing").click();
+    // check we reach the other standard page
+    await expect(page.locator("h1")).toContainText("Open source licensing");
   });
-
-  test("shows expanded requirements after the introduction and metadata after the article on mobile", async ({ page }) => {
-    await page.setViewportSize({ width: 320, height: 800 });
-    await page.goto(`${testing_params.TEST_ROOT_URL}/standards/developer-testing/`);
-    const menu = page.locator("nav[aria-labelledby='sub-navigation-heading-requirements-mobile']");
-    const desktopMenu = page.locator("nav[aria-labelledby='sub-navigation-heading-requirements']");
-    const article = page.locator(".app-prose-scope");
-    const introduction = article.getByText("Testing code forms part of the core of developing code.", { exact: false });
-    const requirementHeading = article.getByRole("heading", { name: "Requirement(s)", exact: true });
-    const metadata = page.locator(".app-standard-summary");
-    const permalink = page.locator(".version-permalink");
-    const divider = page.locator(".app-standard-sidebar > .app-standard-sidebar__divider");
-    const link = menu.getByRole("link", { name: "You MUST test early and often", exact: true });
-
-    await expect(menu).toBeVisible();
-    await expect(desktopMenu).toBeHidden();
-    await expect(menu.getByRole("link")).toHaveCount(6);
-    await expect(divider).toBeVisible();
-    await expect(divider).toHaveCSS("border-top-color", "rgb(115, 34, 130)");
-    await expect(article.locator("hr:has(+ .app-standard-requirements--mobile)")).toBeHidden();
-    const bodyFontSize = await introduction.evaluate(element => getComputedStyle(element).fontSize);
-    const headingFontSize = await article.locator("h3").first().evaluate(element => getComputedStyle(element).fontSize);
-    await expect(link).toHaveCSS("font-size", bodyFontSize);
-    await expect(metadata).toHaveCSS("font-size", bodyFontSize);
-    await expect(menu.getByRole("heading", { name: "Requirements" })).toHaveCSS("font-size", headingFontSize);
-    await expect(page.getByRole("heading", { name: "Related links" })).toHaveCSS("font-size", headingFontSize);
-    await expect(page.getByRole("link", { name: "Write maintainable, reusable and evolutionary code", exact: true })).toHaveCSS("font-size", bodyFontSize);
-    const menuBox = await menu.boundingBox();
-    const articleBox = await article.boundingBox();
-    const metadataBox = await metadata.boundingBox();
-    const introductionBox = await introduction.boundingBox();
-    const headingBox = await requirementHeading.boundingBox();
-    const dividerBox = await divider.boundingBox();
-    expect(introductionBox.y + introductionBox.height).toBeLessThanOrEqual(menuBox.y);
-    expect(menuBox.y + menuBox.height).toBeLessThanOrEqual(headingBox.y);
-    expect(articleBox.y + articleBox.height).toBeLessThanOrEqual(metadataBox.y);
-    expect(dividerBox.y + dividerBox.height).toBeLessThanOrEqual(metadataBox.y);
-    if (await permalink.count()) {
-      const permalinkBox = await permalink.boundingBox();
-      expect(permalinkBox.y + permalinkBox.height).toBeLessThanOrEqual(dividerBox.y);
-    }
-
-    await link.click();
-    await expect(page).toHaveURL(/#you-must-test-early-and-often$/);
-    await expect(page.locator("#you-must-test-early-and-often")).toBeInViewport();
-  });
-
-  for (const width of [320, 768]) {
-    test(`spaces the permalink evenly between content and metadata at ${width}px`, async ({ page }) => {
-      await page.setViewportSize({ width, height: 800 });
-      await page.goto(`${testing_params.TEST_ROOT_URL}/standards/developer-testing/`);
-
-      const article = page.locator(".app-prose-scope");
-      const permalink = page.locator(".version-permalink");
-      const divider = page.locator(".app-standard-sidebar > .app-standard-sidebar__divider");
-      await expect(permalink).toBeVisible();
-      await expect(divider).toBeVisible();
-
-      const articleBox = await article.boundingBox();
-      const permalinkBox = await permalink.locator("..").boundingBox();
-      const dividerBox = await divider.boundingBox();
-      expect(dividerBox.y - (permalinkBox.y + permalinkBox.height))
-        .toBeCloseTo(permalinkBox.y - (articleBox.y + articleBox.height), 0);
-    });
-  }
 });
 
 test.describe("About page links from index page start button test", () => {
