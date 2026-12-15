@@ -10,7 +10,7 @@
 {% endblock %}
 
 {% block content %}
-  <div class="govuk-grid-row">
+  <div class="govuk-grid-row{% if standardMetadata %} app-standard-layout{% endif %}">
 
     <div class="govuk-grid-column-two-thirds-from-desktop">
 
@@ -38,7 +38,9 @@
         </p>
       {% endblock %}
 
-      {{ appProseScope(content) if content }}
+      {% block pageContent %}
+        {{ appProseScope(content) if content }}
+      {% endblock %}
 
       {% if standardMetadata %}
         {% set versionPermalink = standardMetadata.version.url if standardMetadata.version %}
@@ -54,12 +56,18 @@
       {% endif %}
     </div>
     <div class="govuk-grid-column-one-third-from-desktop">
+      {% if standardMetadata %}
+        <div class="app-standard-sidebar">
+      {% endif %}
       {% block contentMetadata %}{% endblock %}
       {% block sidebar %}
         {% from "macros/navigationList.njk" import navigationList %}
         {{ navigationList(page.url, "Engineering guidance and standards", homepageLinks) }}
       {% endblock %}
       {% include "layouts/shared/related.njk" %}
+      {% if standardMetadata %}
+        </div>
+      {% endif %}
     </div>
   </div>
 {% endblock %}

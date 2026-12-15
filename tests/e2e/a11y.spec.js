@@ -93,3 +93,13 @@ test.describe('Tag pages pass axe-core accessibility checks', () => {
     expect(results.violations.length, 'No accessibility violations').toBe(0);
   });
 });
+
+test('Mobile standard requirements navigation is accessible', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto(`${testing_params.TEST_ROOT_URL}/standards/developer-testing/`);
+  const results = await new AxeBuilder({ page })
+    .withTags(['wcag21aaa'])
+    .analyze();
+  reportViolations(results.violations);
+  expect(results.violations.length, 'No accessibility violations').toBe(0);
+});

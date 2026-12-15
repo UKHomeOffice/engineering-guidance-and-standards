@@ -1,0 +1,16 @@
+{% macro requirementsNavigation(requirements, headingId) %}
+  {% if requirements | length %}
+    <div class="x-govuk-related-navigation app-requirements-navigation">
+      <nav class="x-govuk-sub-navigation" aria-labelledby="{{ headingId }}">
+        <h2 class="x-govuk-related-navigation__main-heading" id="{{ headingId }}">Requirements</h2>
+        <ul class="x-govuk-sub-navigation__section">
+          {% for requirement in requirements %}
+            <li class="x-govuk-sub-navigation__section-item">
+              <a href="{{ requirement.id }}" class="govuk-link x-govuk-related-navigation__section-link x-govuk-related-navigation__section-link--other">{{ requirement.title }}</a>
+            </li>
+          {% endfor %}
+        </ul>
+      </nav>
+    </div>
+  {% endif %}
+{% endmacro %}
