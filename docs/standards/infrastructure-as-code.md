@@ -22,12 +22,7 @@ Infrastructure should be defined as code and treated in the same way as applicat
 
 ## Requirements
 
-- [Infrastructure definitions MUST be stored as code](#infrastructure-definitions-must-be-stored-as-code)
-- [Infrastructure definitions MUST be validated](#infrastructure-definitions-must-be-validated)
-- [Secrets MUST NOT be stored in infrastructure definitions](#secrets-must-not-be-stored-in-infrastructure-definitions)
-- [Source management best practices MUST be followed for infrastructure definitions](#source-management-best-practices-must-be-followed-for-infrastructure-definitions)
-
-### Infrastructure definitions MUST be stored as code
+### Infrastructure definitions MUST be stored as code {data-requirement-id="A"}
 
 You must store your [Infrastructure as Code (IaC)](https://www.ibm.com/topics/infrastructure-as-code), and store it in a source code repository. Specifically, you should:
 
@@ -38,7 +33,7 @@ You should deploy your infrastructure via a Continuous Deployment (CD) pipeline.
 
 You should aim to ensure consistency across deployment environments, for instance by using the same infrastructure definitions and by managing environment-specific values in separate configuration.
 
-### Infrastructure definitions MUST be validated 
+### Infrastructure definitions MUST be validated {data-requirement-id="B"}
 
 At a minimum, syntax must be validated, either through a tool-specific checker, or a generic language (e.g. JSON/YAML) linter.
 
@@ -49,13 +44,13 @@ Additional checks should be done wherever possible, such as:
 
 It is important to validate infrastructure definitions before deployment in order to catch things early. This should be done as early as possible, for instance on a commit to a feature branch. 
 
-### Secrets MUST NOT be stored in infrastructure definitions
+### Secrets MUST NOT be stored in infrastructure definitions {data-requirement-id="C"}
 
 Secrets (for instance passwords, tokens, private keys) must not be stored in infrastructure code, otherwise anyone with access to the code will be able to impersonate the system.
 
 An appropriate secrets management tool must be used, such as Vault, AWS Secrets Manager or Kubernetes secrets (with appropriate [security practices](https://kubernetes.io/docs/concepts/security/secrets-good-practices/)). Your platform engineering team will be able to assist you to locate the right tool.
 
-### Source management best practices MUST be followed for infrastructure definitions
+### Source management best practices MUST be followed for infrastructure definitions {data-requirement-id="D"}
 
 As with all code, you should strive to make your infrastructure definitions understandable, and carefully manage any change to that code. You should:
 

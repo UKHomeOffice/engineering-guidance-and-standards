@@ -111,7 +111,8 @@ permalink: /standards.schema.json
             "type": "object",
             "required": [
                 "title",
-                "id"
+                "id",
+                "requirementId"
             ],
             "properties": {
                 "title": {
@@ -123,6 +124,12 @@ permalink: /standards.schema.json
                     "title": "Requirement ID",
                     "description": "The html id of this requirement within the standard's documentation page.",
                     "type": "string"
+                },
+                "requirementId": {
+                    "title": "Requirement identifier",
+                    "description": "The unique identifier for this requirement, including its standard ID.",
+                    "type": "string",
+                    "pattern": "^SEGAS-\\d{5}-[A-Z]$"
                 }
             }
         }

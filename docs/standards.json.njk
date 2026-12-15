@@ -17,7 +17,7 @@ permalink: /standards.json
       "version": {{ (standard.data.standardMetadata.version.hash or null) | jsonStringify }},
       "versionUrl": {{ (standard.data.standardMetadata.version.url or null) | jsonStringify }},
       "tags": {{ standard.data.tags | jsonStringify(2) | indent(6) }},
-      "requirements": {{ standard.templateContent | extractRequirements | jsonStringify(2) | indent(6) }}
+      "requirements": {{ standard.templateContent | extractRequirements(standard.data.id) | jsonStringify(2) | indent(6) }}
     }{% if not loop.last %},
     {% endif %}
 {% endfor %}
