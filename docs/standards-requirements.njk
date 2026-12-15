@@ -19,7 +19,7 @@ aside:
   </h2>
   <p class="govuk-hint">Last updated: {{ standard.data.date | postDate }}</p>
   <ul class="govuk-list govuk-list--bullet">
-    {% for requirement in standard.templateContent | extractRequirements %}
+    {% for requirement in standard.templateContent | extractRequirements(standard.data.id) %}
       <li>
         <a href="{{ standard.url }}{{ requirement.id }}" class="govuk-link">{{ requirement.title }}</a>
       </li>

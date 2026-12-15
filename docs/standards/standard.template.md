@@ -34,11 +34,11 @@ Please see https://x-govuk.github.io/govuk-eleventy-plugin/markdown/#line-breaks
 
 <!-- The requirements menu and cards are generated from the level-three headings below. -->
 
-### Requirement 1
+### Requirement 1 {data-requirement-id="R001"}
 
 <!-- Requirement description text -->
 
-### Requirement 2
+### Requirement 2 {data-requirement-id="R002"}
 
 <!-- Requirement description text -->
 
