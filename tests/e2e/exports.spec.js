@@ -98,8 +98,11 @@ test.describe("JSON exports validate against their schemas", () => {
         await page.setViewportSize({ width: 1280, height: 900 });
         await page.goto(`${testing_params.TEST_ROOT_URL}/standards/accessibility/`);
         const sidebar = page.locator(".govuk-grid-column-one-third-from-desktop");
+        const metadataHeading = sidebar.getByRole("heading", { name: "About this standard", level: 2 });
         const summary = sidebar.locator(".govuk-summary-list");
         const menu = sidebar.locator("nav[aria-labelledby='sub-navigation-heading-standards']");
+        await expect(metadataHeading).toBeVisible();
+        await expect(metadataHeading.locator("+ .govuk-summary-list")).toHaveCount(1);
         await expect(summary).toBeVisible();
         await expect(menu).toBeVisible();
         const summaryBox = await summary.boundingBox();
@@ -112,6 +115,7 @@ test.describe("JSON exports validate against their schemas", () => {
     test("long topic tags stay on one line without overflowing a narrow page", async ({ page }) => {
         await page.setViewportSize({ width: 320, height: 800 });
         await page.goto(`${testing_params.TEST_ROOT_URL}/standards/use-ai/`);
+        await expect(page.getByRole("heading", { name: "About this standard", level: 2 })).toBeVisible();
         const tag = page.getByRole("link", { name: "Developed with assistance from Copilot", exact: true });
         await expect(tag).toHaveCSS("white-space", "nowrap");
         await expect(tag).toHaveCSS("max-width", "none");
