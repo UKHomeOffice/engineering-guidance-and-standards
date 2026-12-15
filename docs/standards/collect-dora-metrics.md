@@ -19,12 +19,7 @@ Collecting metrics is an important part of any project, metrics can be the first
 
 ## Requirements
 
-- [You MUST collect these metrics](#you-must-collect-these-metrics)
-- [You MUST continuously monitor these metrics over time](#You-must-continuously-monitor-these-metrics-over-time)
-- [You MUST understand what these metrics mean for your team](#you-must-understand-what-these-metrics-mean-for-your-team)
-- [You MUST have an action plan/procedure to improve metrics when they drop](#you-must-have-an-action-planprocedure-to-improve-metrics-when-they-drop)
-
-### You MUST collect these metrics
+### You MUST collect these metrics {data-requirement-id="A"}
 
 The 4 metrics that must be collected are as follows:
 
@@ -35,7 +30,7 @@ The 4 metrics that must be collected are as follows:
 
 To begin to understand the strengths and pitfalls of a project we must collect these metrics first.
 
-### You MUST continuously monitor these metrics over time
+### You MUST continuously monitor these metrics over time {data-requirement-id="B"}
 
 When we collect the DORA metrics we must have consistent references to check against over time and therefore we must have a procedure in place to constantly capture the metrics.
 
@@ -43,7 +38,7 @@ This is done for the purpose of improving our deployment pipelines and these met
 
 We must then make these metrics accessible to whoever is appropriate to view them.
 
-### You MUST understand what these metrics mean for your team
+### You MUST understand what these metrics mean for your team {data-requirement-id="C"}
 
 The DORA metrics come from research that indicates that these metrics correllate with team performance. To utilise these well in your own team you need to understand what is contributing negatively or positively to these metrics in context.
 
@@ -51,7 +46,7 @@ For example, if your deployment frequency is low, can you split large features i
 
 It's ok if some of these metrics are lower than average for your team, as long as you understand why, and you can show that they are not an indication of a performance issue.
 
-### You MUST have an action plan/procedure to improve metrics when they drop
+### You MUST have an action plan/procedure to improve metrics when they drop {data-requirement-id="D"}
 
 While you will be monitoring these metrics, if they do drop to a level of concern, you must be able to react and make the appropriate changes to get back on track.
 

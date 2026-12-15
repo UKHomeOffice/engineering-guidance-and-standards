@@ -16,15 +16,11 @@ This standard is broadly similar to the [GDS Licensing Guidelines](https://gds-w
 
 ## Requirement(s)
 
-- [Open source repositories MUST contain a licence file](#open-source-repositories-must-contain-a-licence-file)
-- [Open source repositories MUST have a licence that adheres to the Open Source Definition](#open-source-repositories-must-have-a-licence-that-adheres-to-the-open-source-definition)
-- [Open source repositories MUST state who owns the copyright](#open-source-repositories-must-state-who-owns-the-copyright)
-
-### Open source repositories MUST contain a licence file
+### Open source repositories MUST contain a licence file {data-requirement-id="A"}
 
 Ensure that there is a LICENCE or LICENCE.md file in the root of your repository. This should be included in the repository as early as possible. The LICENCE file should contain minimal or no other information beyond the licence itself and the copyright notice. See the [LICENCE file for this site](https://github.com/UKHomeOffice/engineering-guidance-and-standards/blob/main/LICENCE) for an example.
 
-### Open source repositories MUST have a licence that adheres to the Open Source Definition
+### Open source repositories MUST have a licence that adheres to the Open Source Definition {data-requirement-id="B"}
 
 At the Home Office, you should in most cases use [the MIT License](https://opensource.org/license/mit/) for open source code.
 
@@ -34,7 +30,7 @@ If the MIT License is not appropriate for your code or project, you can select a
 
 Where repositories produce websites serving documentation, you should make it clear the documentation is licensed under the [Open Government Licence (OGL)](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). This is in addition to the LICENCE file and should be visible on the website, for example contained in the footer as on this website and the [GOV.UK Design System](https://design-system.service.gov.uk/components/footer/).
 
-### Open source repositories MUST state who owns the copyright
+### Open source repositories MUST state who owns the copyright {data-requirement-id="C"}
 
 The work that civil servants and contractors create for the Home Office is Crown Copyright. To declare this the copyright notice contained in your LICENCE file should read "Copyright (c) 2022 Crown Copyright (Home Office)".
 

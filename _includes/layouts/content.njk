@@ -36,7 +36,9 @@
         {% endif %}
       </p>
 
-      {{ appProseScope(content) if content }}
+      {% block mainContent %}
+        {{ appProseScope(content) if content }}
+      {% endblock %}
 
       {% if gitHashPath %}
         <p class="govuk-body">
