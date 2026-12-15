@@ -13,8 +13,8 @@ test("extracts requirement links from headings without a Markdown menu", () => {
   `;
 
   assert.deepEqual(extractRequirements(html, "SEGAS-00008"), [
-    { title: "A requirement", id: "#r1", requirementId: "S-008-G" },
-    { title: "Another requirement", id: "#r2", requirementId: "S-008-B" }
+    { title: "A requirement", id: "#r1", requirementId: "SEGAS-00008-G" },
+    { title: "Another requirement", id: "#r2", requirementId: "SEGAS-00008-B" }
   ]);
 });
 
@@ -26,6 +26,6 @@ test("matches requirement heading case-insensitively", () => {
   `;
 
   assert.deepEqual(extractRequirements(html, "SEGAS-00008"), [
-    { title: "First", id: "#req-1", requirementId: "S-008-A" }
+    { title: "First", id: "#req-1", requirementId: "SEGAS-00008-A" }
   ]);
 });

@@ -26,8 +26,8 @@ test("extracts requirement cards and menu links from requirement headings", () =
     sectionId,
     menuHref
   })), [
-    { requirementId: "S-008-G", title: "First requirement", sectionId: "first", menuHref: "#first" },
-    { requirementId: "S-008-B", title: "Second requirement", sectionId: "second", menuHref: "#second" }
+    { requirementId: "SEGAS-00008-G", title: "First requirement", sectionId: "first", menuHref: "#first" },
+    { requirementId: "SEGAS-00008-B", title: "Second requirement", sectionId: "second", menuHref: "#second" }
   ]);
   assert.match(result.requirements[0].description, /First description with <a href="\/guidance\/">supporting guidance<\/a>/);
   assert.match(result.requirements[0].description, /Additional supporting information/);
@@ -48,7 +48,7 @@ test("generates menu links from requirement heading IDs instead of Markdown link
 
   assert.equal(result.requirements[0].sectionId, "system-component");
   assert.equal(result.requirements[0].menuHref, "#system-component");
-  assert.equal(result.requirements[0].requirementId, "S-001-A");
+  assert.equal(result.requirements[0].requirementId, "SEGAS-00001-A");
   assert.equal(result.requirements[0].description, "<p>Description.</p>");
 });
 
@@ -80,16 +80,15 @@ test("requires every requirement heading to have an ID", () => {
   assert.throws(() => extractRequirementCards(html, "SEGAS-00008"), /needs a data-requirement-id attribute/);
 });
 
-test("validates the standard ID range for three-digit requirement IDs", () => {
+test("validates the standard ID format", () => {
   const html = `
     <h2>Requirements</h2>
     <h3 id="first" data-requirement-id="A">First requirement</h3>
     <p>Description.</p>
   `;
 
-  assert.equal(extractRequirementCards(html, "SEGAS-00999").requirements[0].requirementId, "S-999-A");
-  assert.throws(() => extractRequirementCards(html, "SEGAS-01000"), /range SEGAS-00000 to SEGAS-00999/);
-  assert.throws(() => extractRequirementCards(html, "S-008"), /range SEGAS-00000 to SEGAS-00999/);
+  assert.equal(extractRequirementCards(html, "SEGAS-01000").requirements[0].requirementId, "SEGAS-01000-A");
+  assert.throws(() => extractRequirementCards(html, "S-008"), /must use the SEGAS-00000 format/);
 });
 
 test("rejects invalid and duplicate requirement letters", () => {

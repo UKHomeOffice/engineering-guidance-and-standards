@@ -59,7 +59,7 @@ Write each requirement as a level-three heading followed by its description and 
 ### A standard MUST have an ID {data-requirement-id="G"}
 ```
 
-The card ID combines the shortened standard ID and requirement letter, for example `S-001-A` for standard `SEGAS-00001` and requirement letter `A`. Standard IDs must be in the range `SEGAS-00000` to `SEGAS-00999`. Each requirement letter must be a single uppercase letter from `A` to `Z` and unique within the standard. The site build will fail if a requirement ID is missing, invalid, or duplicated. The attribute does not change the heading's link anchor.
+The card ID combines the standard ID and requirement letter, for example `SEGAS-00001-A` for standard `SEGAS-00001` and requirement letter `A`. Each requirement letter must be a single uppercase letter from `A` to `Z` and unique within the standard. The site build will fail if a requirement ID is missing, invalid, or duplicated. The attribute does not change the heading's link anchor.
 
 ### A standard MUST have tags {data-requirement-id="E"}
 
