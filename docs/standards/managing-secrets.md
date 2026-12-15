@@ -3,7 +3,7 @@ layout: standard
 order: 1
 title: Managing secrets
 date: 2023-08-08
-id: SEGAS-00006
+id: S-006
 tags:
 - Source management
 - Build, release and deploy
@@ -25,19 +25,19 @@ Here are some examples of the secrets that this standard covers.
 
 ## Requirements
 
-### Secrets MUST be generated in accordance with the Home Office Password Policy {data-requirement-id="R001"}
+### Secrets MUST be generated in accordance with the Home Office Password Policy {data-requirement-id="A"}
 
 Talk to your Home Office Cyber Security representative to ensure that the secrets you create and use are generated according to the Home Office Password Policy. This will ensure that they are suitable for their use case.
 
 Secrets that are used in production, or other environments containing live data, must be unique. You should not replicate secrets or use the same secrets across environments.
 
-### You MUST only store secrets in an approved secret management system {data-requirement-id="R002"}
+### You MUST only store secrets in an approved secret management system {data-requirement-id="B"}
 
 You should not generally be planning on creating or building your own secret management system, your platform team and Home Office Cyber Security (HOCS) contacts will advise on which secret management system to use. Secrets must not be committed into source control, built into artefacts, stored otherwise, or shared via channels that have not been approved.
 
 Using an approved secret management system means that you will inherit compliance with HOCS standards for transit, management, logging and other secret related requirements.
 
-### You MUST proactively manage access to secrets {data-requirement-id="R003"}
+### You MUST proactively manage access to secrets {data-requirement-id="C"}
 
 Configure Identity and Access Management (IAM) rules for your secrets management in accordance with the Home Office Cyber Security Account Management Standard.
 
@@ -45,7 +45,7 @@ Use a least privilege access model to ensure that secrets are only available to 
 
 Secrets should only be available for a limited but appropriate length of time. Access rules should be reviewed proactively to ensure they are appropriate. Credentials that are no longer required should be revoked.
 
-### You MUST implement secret scanning {data-requirement-id="R004"}
+### You MUST implement secret scanning {data-requirement-id="D"}
 
 You must limit the potential leakage of secrets to ensure that secrets are not stored outside of your secret management system. There are a number of different ways to scan for secrets at different stages, and there are agreed tools available that can be configured to meet the need for secret scanning.
 
@@ -55,18 +55,18 @@ You must limit the potential leakage of secrets to ensure that secrets are not s
 - **Artefact** scanning identifies sensitive information in container images and other artefacts. This can be continuously applied over artefact repositories for ongoing assurance
 - **Observability mechanisms** are a potential source of secrets that can be exploited by attackers. Scan logs, alerts and other observability related files
 
-### You MUST ensure that secrets are not exported into monitoring systems {data-requirement-id="R005"}
+### You MUST ensure that secrets are not exported into monitoring systems {data-requirement-id="E"}
 
 Be purposeful with your approach to logging, trace, metrics and alerting. Take care when configuring for observability, for example using code reviews to verify logging statements do not include sensitive information.
 
-### You MUST document how secrets are managed {data-requirement-id="R006"}
+### You MUST document how secrets are managed {data-requirement-id="F"}
 
 Runbooks and other supporting documentation should enable teams to understand, at minimum, how secrets are stored, generated, managed and used, so that they can diagnose failures and respond to incidents.
 
-### You MUST monitor the usage of secrets to identify suspicious behaviour {data-requirement-id="R007"}
+### You MUST monitor the usage of secrets to identify suspicious behaviour {data-requirement-id="G"}
 
 Ensure that you can track and trace access attempts, both denied and successful. Monitor the behaviour of infrastructure and other resources to have visibility of how they are being utilised. Using approved secret management systems will get you some observability for free.
 
-### You MUST have a response plan ready to enact if you have an incident {data-requirement-id="R008"}
+### You MUST have a response plan ready to enact if you have an incident {data-requirement-id="H"}
 
 Preventative measures like secret scanning, key rotation and close secret management are vital. Equally vital is the ability to recover quickly in the case of a leaked secret or other security incident. Define, document and rehearse incident response plans to cover scenarios where secrets are compromised. Be clear which teams need to be involved in an incident, and be confident in key revocation processes. Understand the impacts on your systems when secrets need to be regenerated.

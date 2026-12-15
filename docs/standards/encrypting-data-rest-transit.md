@@ -3,7 +3,7 @@ layout: standard
 order: 1
 title: Encrypting data at rest and in transit
 date: 2023-09-08
-id: SEGAS-00010
+id: S-010
 tags:
   - Secure development
   - Encryption
@@ -26,7 +26,7 @@ Data which is not encrypted appropriately introduces risks of unintentional expo
 
 ## Requirement(s)
 
-### Data at rest MUST be encrypted {data-requirement-id="R001"}
+### Data at rest MUST be encrypted {data-requirement-id="A"}
 
 All data at rest must be encrypted according to the Home Office Cryptography Policy and the Home Office Cryptography Standard.
 
@@ -34,13 +34,13 @@ Different types of data can have different requirements based on its nature. The
 
 If your service is using data storage provided by a Home Office platform, a level of encryption might be provided to you transparently. Check in your platform's documentation to know what is provided.
 
-### Data in transit MUST be encrypted {data-requirement-id="R002"}
+### Data in transit MUST be encrypted {data-requirement-id="B"}
 
 Data in transit must be encrypted, and the endpoints of that transit must be authenticated. This must be in accordance with the Home Office Cryptography Policy and the Home Office Cryptography Standard. Obsolete cryptographic protocols for transit should be retired as soon as possible.
 
 Depending on what your service does you might need to use more than one technology or cryptographic protocol. For advice on this you should seek assistance from the HOCS security architecture team.
 
-### Cryptographic keys MUST be protected {data-requirement-id="R003"}
+### Cryptographic keys MUST be protected {data-requirement-id="C"}
 
 All encryption of data at rest and in transit requires the use of cryptographic keys. Cryptographic keys are application secrets and must be protected appropriately.
 

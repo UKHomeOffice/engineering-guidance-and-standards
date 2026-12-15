@@ -1,7 +1,7 @@
 {
     "standards": [
         {
-            "id": "SEGAS-00001",
+            "id": "S-001",
             "title": "Writing a standard",
             "url": "https://engineering.homeoffice.gov.uk/standards/writing-a-standard/",
             "date": "2023-08-04",
@@ -34,7 +34,7 @@
             ]
         },
         {
-            "id": "SEGAS-00002",
+            "id": "S-002",
             "title": "Writing a principle",
             "url": "https://engineering.homeoffice.gov.uk/standards/writing-a-principle/",
             "date": "2024-11-28",
@@ -67,7 +67,7 @@
             ]
         },
         {
-            "id": "SEGAS-00003",
+            "id": "S-003",
             "title": "Minimal documentation set for a product",
             "url": "https://engineering.homeoffice.gov.uk/standards/minimal-documentation-set-for-a-product/",
             "date": "2024-03-14",
@@ -113,7 +113,7 @@
             ]
         },
         {
-            "id": "SEGAS-00004",
+            "id": "S-004",
             "title": "Open source licensing",
             "url": "https://engineering.homeoffice.gov.uk/standards/open-source-licensing/",
             "date": "2023-05-24",
@@ -139,7 +139,7 @@
             ]
         },
         {
-            "id": "SEGAS-00005",
+            "id": "S-005",
             "title": "Infrastructure as code",
             "url": "https://engineering.homeoffice.gov.uk/standards/infrastructure-as-code/",
             "date": "2023-08-03",
@@ -177,7 +177,7 @@
             ]
         },
         {
-            "id": "SEGAS-00006",
+            "id": "S-006",
             "title": "Managing secrets",
             "url": "https://engineering.homeoffice.gov.uk/standards/managing-secrets/",
             "date": "2023-08-08",
@@ -235,7 +235,7 @@
             ]
         },
         {
-            "id": "SEGAS-00007",
+            "id": "S-007",
             "title": "Managing the security of software dependencies",
             "url": "https://engineering.homeoffice.gov.uk/standards/managing-security-software-dependencies/",
             "date": "2023-09-08",
@@ -272,7 +272,7 @@
             ]
         },
         {
-            "id": "SEGAS-00008",
+            "id": "S-008",
             "title": "Accessibility",
             "url": "https://engineering.homeoffice.gov.uk/standards/accessibility/",
             "date": "2025-08-13",
@@ -289,7 +289,7 @@
             ]
         },
         {
-            "id": "SEGAS-00009",
+            "id": "S-009",
             "title": "Signing code commits",
             "url": "https://engineering.homeoffice.gov.uk/standards/signing-code-commits/",
             "date": "2024-11-26",
@@ -312,7 +312,7 @@
             ]
         },
         {
-            "id": "SEGAS-00010",
+            "id": "S-010",
             "title": "Encrypting data at rest and in transit",
             "url": "https://engineering.homeoffice.gov.uk/standards/encrypting-data-rest-transit/",
             "date": "2023-09-08",
@@ -343,7 +343,7 @@
             ]
         },
         {
-            "id": "SEGAS-00011",
+            "id": "S-011",
             "title": "Infrastructure utilisation monitoring",
             "url": "https://engineering.homeoffice.gov.uk/standards/infrastructure-utilisation-monitoring/",
             "date": "2023-09-20",
@@ -393,7 +393,7 @@
             ]
         },
         {
-            "id": "SEGAS-00012",
+            "id": "S-012",
             "title": "Low code workflow naming",
             "url": "https://engineering.homeoffice.gov.uk/standards/low-code-workflow-naming/",
             "date": "2023-11-15",
@@ -441,7 +441,7 @@
             ]
         },
         {
-            "id": "SEGAS-00013",
+            "id": "S-013",
             "title": "Developer Testing",
             "url": "https://engineering.homeoffice.gov.uk/standards/developer-testing/",
             "date": "2024-01-05",
@@ -485,7 +485,7 @@
             ]
         },
         {
-            "id": "SEGAS-00014",
+            "id": "S-014",
             "title": "Service reliability",
             "url": "https://engineering.homeoffice.gov.uk/standards/service-reliability/",
             "date": "2024-04-26",
@@ -552,7 +552,7 @@
             ]
         },
         {
-            "id": "SEGAS-00015",
+            "id": "S-015",
             "title": "Designing and Maintaining an API",
             "url": "https://engineering.homeoffice.gov.uk/standards/designing-and-maintaining-an-api/",
             "date": "2024-10-14",
@@ -621,7 +621,7 @@
             ]
         },
         {
-            "id": "SEGAS-00016",
+            "id": "S-016",
             "title": "Documenting an API",
             "url": "https://engineering.homeoffice.gov.uk/standards/documenting-an-api/",
             "date": "2025-03-21",
@@ -673,7 +673,7 @@
             ]
         },
         {
-            "id": "SEGAS-00017",
+            "id": "S-017",
             "title": "Test pyramid",
             "url": "https://engineering.homeoffice.gov.uk/standards/test-pyramid/",
             "date": "2025-06-13",

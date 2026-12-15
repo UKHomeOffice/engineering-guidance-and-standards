@@ -35,15 +35,15 @@ test.describe("Standard requirement cards", () => {
 
     const cards = page.locator(".app-standard-requirement-card");
     await expect(cards).toHaveCount(6);
-    await expect(cards.nth(0)).toHaveAttribute("id", "SEGAS-00013-R001");
-    await expect(cards.nth(5)).toHaveAttribute("id", "SEGAS-00013-R006");
+    await expect(cards.nth(0)).toHaveAttribute("id", "S-013-A");
+    await expect(cards.nth(5)).toHaveAttribute("id", "S-013-F");
     await expect(cards.nth(0)).toContainText("You MUST test early and often");
     await expect(cards.nth(0)).toContainText("Writing tests early and often in a software development process");
     await expect(page.locator(".app-standard-requirements-menu li").first()).toHaveCSS("list-style-type", "disc");
     const menuLink = page.locator('a[href="#you-must-test-early-and-often"]');
     await expect(menuLink).toHaveCount(1);
     await expect(page.locator("#you-must-test-early-and-often"))
-      .toHaveAttribute("aria-labelledby", "SEGAS-00013-R001-heading");
+      .toHaveAttribute("aria-labelledby", "S-013-A-heading");
     await menuLink.click();
     await expect(page).toHaveURL(/#you-must-test-early-and-often$/);
     await expect(cards.nth(0)).toBeInViewport();
@@ -155,7 +155,7 @@ test.describe("Sidebar link to other standards loaded test", () => {
     await expect(page.locator("h1")).toContainText("Accessibility");
     // verify sidebar link exists
     await expect(page.locator("nav.x-govuk-sub-navigation h2").nth(0)).toContainText("Standards");
-    await page.locator("nav.x-govuk-sub-navigation li").getByText("SEGAS-00004 - Open source licensing").click();
+    await page.locator("nav.x-govuk-sub-navigation li").getByText("S-004 - Open source licensing").click();
     // check we reach the other standard page
     await expect(page.locator("h1")).toContainText("Open source licensing");
   });

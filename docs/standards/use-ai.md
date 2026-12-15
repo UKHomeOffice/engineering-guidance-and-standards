@@ -3,7 +3,7 @@ layout: standard
 order: 1
 title: Use AI
 date: 2026-03-20
-id: SEGAS-00020
+id: S-020
 tags:
   - Generative AI
   - Artificial intelligence (AI)
@@ -25,7 +25,7 @@ Developed with assistance from Copilot
 
 ## Requirement(s)
 
-### AI‑assisted outputs MUST be reviewed and approved by a human before reaching production {data-requirement-id="R001"}
+### AI‑assisted outputs MUST be reviewed and approved by a human before reaching production {data-requirement-id="A"}
 
 Teams must ensure any AI-assisted code or outputs are reviewed and approved by suitably qualified and experienced people. This must happen before code reaches production. Usually this would be done through a code review and testing.
 
@@ -33,7 +33,7 @@ Teams will retain full accountability for all AI‑assisted code and outputs. AI
 
 Teams need to be confident that they understand what they are running and can assert its security and maintainability.
 
-### AI‑assisted changes MUST be traceable through engineering processes {data-requirement-id="R002"}
+### AI‑assisted changes MUST be traceable through engineering processes {data-requirement-id="B"}
 
 AI‑assisted changes must be marked as such, made visible, and be auditable through standard engineering practices (e.g. commits, pull requests, reviews). Teams should be able to demonstrate how AI‑generated outputs were reviewed, validated, and approved through existing processes.
 
@@ -51,39 +51,39 @@ And in a pull request description this states:
 Parts of this change were generated with the assistance of an AI coding tool and have been reviewed and amended by the author.
 ```
 
-### You MUST test your code {data-requirement-id="R003"}
+### You MUST test your code {data-requirement-id="C"}
 
 All AI‑assisted changes must be tested in line with existing engineering standards such as the [Developer Testing standard](https://engineering.homeoffice.gov.uk/standards/developer-testing/) and the [QAT principles](https://engineering.homeoffice.gov.uk/principles/quality-assurance-and-testing/) before being merged or deployed. This ensures that AI‑generated code behaves as expected, does not introduce defects or regressions, and continues to meet quality, security and reliability expectations.
 
-### You MUST follow the guardrails {data-requirement-id="R004"}
+### You MUST follow the guardrails {data-requirement-id="D"}
 
 You must follow all approved organisational and technical guardrails when using AI tools. Guardrails exist to ensure AI is used safely, securely and responsibly, and to prevent outcomes such as data leakage, insecure code, biased or inappropriate outputs, or erosion of established engineering standards.
 
 AI‑assisted work must comply with Home Office security policies, engineering standards, legal and ethical obligations, and any service or programme‑specific controls that apply. Where guardrails restrict or prohibit certain uses of AI, teams mustn’t bypass or weaken those controls or attempt to do so.
 
-### You MUST plan for the worst {data-requirement-id="R005"}
+### You MUST plan for the worst {data-requirement-id="E"}
 
 You must plan for worst‑case outcomes when using AI tools. This includes assuming that AI‑generated outputs may be incorrect, insecure, biased, misleading, or inappropriate, and that failures may not be obvious at the point they are introduced.
 
 Designs and delivery approaches should account for the impact of AI‑related failures, including how issues will be detected, mitigated, and recovered from. AI use shouldn’t create single points of failure, remove meaningful human oversight, or reduce the ability to respond effectively to defects, security incidents, or misuse.
 
-### You MUST ensure that sensitive, personal, classified, or otherwise restricted data is not exposed to AI tools unless explicitly approved {data-requirement-id="R006"}
+### You MUST ensure that sensitive, personal, classified, or otherwise restricted data is not exposed to AI tools unless explicitly approved {data-requirement-id="F"}
 
 You must ensure that AI tools are used in accordance with Home Office data handling, security, and information assurance policies. Sensitive or restricted information must not be shared with AI tools unless explicit approval has been granted through appropriate governance and assurance processes.
 
-### AI‑assisted code MUST meet the same security expectations as human‑written code {data-requirement-id="R007"}
+### AI‑assisted code MUST meet the same security expectations as human‑written code {data-requirement-id="G"}
 
 All AI‑assisted code must be subject to the same security standards, reviews, and controls as code written without AI assistance. The use of AI shouldn’t reduce the level of security scrutiny applied to any change.
 
-### You MUST understand and manage the risks of AI‑introduced dependencies, libraries, or code patterns {data-requirement-id="R008"}
+### You MUST understand and manage the risks of AI‑introduced dependencies, libraries, or code patterns {data-requirement-id="H"}
 
 You must assess and manage risks introduced by AI‑suggested dependencies, libraries, or implementation patterns in line with the [Managing the security of software dependencies](https://engineering.homeoffice.gov.uk/standards/managing-security-software-dependencies/) standard. This includes considering security vulnerabilities, licensing, maintainability, and alignment with existing architectural and engineering standards.
 
-### AI usage MUST evolve in line with updated guidance, standards, and organisational guardrails {data-requirement-id="R009"}
+### AI usage MUST evolve in line with updated guidance, standards, and organisational guardrails {data-requirement-id="I"}
 
 Teams must regularly review and adapt their use of AI as guidance, standards, risks, and organisational guardrails change. AI usage should not remain static where expectations or controls have been updated.
 
-### You MUST only use approved tools {data-requirement-id="R010"}
+### You MUST only use approved tools {data-requirement-id="J"}
 
 Teams must only use AI tools that are explicitly approved on the Technology Register by the organisation and configured in line with published guidance. Unapproved AI tools are not to be used for software development activities.
 

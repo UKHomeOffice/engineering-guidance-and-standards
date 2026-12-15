@@ -3,7 +3,7 @@ layout: standard
 order: 1
 title: Developer Testing
 date: 2024-01-05
-id: SEGAS-00013
+id: S-013
 tags:
   - Software design
   - Ways of working
@@ -35,27 +35,27 @@ Testing can come in different forms, for example unit/integration/mutation/prope
 
 ## Requirement(s)
 
-### You MUST test early and often {data-requirement-id="R001"}
+### You MUST test early and often {data-requirement-id="A"}
 
 Writing tests early and often in a software development process reduces the amount of time spent debugging. Good tests written early helps improve the overall assurance and design quality of your application.
 
 Test Driven Development (TDD) is a valuable development approach that can help towards achieving this. This development approach encourages you to think ahead on how your requirements can be met by thinking on how your solution can be tested first at unit level. Once a test is written first albeit failing due to non-existing solution, you can implement your solution to pass the test, and then refactor. "Testing early and often" in this case leads to "refactoring early and often", which continuously improves the quality of your application code and design. This is more commonly referred to as the Red, Green, Refactor approach.
 
-### You MUST automate tests {data-requirement-id="R002"}
+### You MUST automate tests {data-requirement-id="B"}
 
 Automating tests enables the tests to be run consistently and often. Automated tests can be run as part of a build pipeline, and block the pipeline if they fail. It also means code is tested often, making sure that everything is working as expected.
 
-### You MUST make tests repeatable {data-requirement-id="R003"}
+### You MUST make tests repeatable {data-requirement-id="C"}
 
 The ability to repeat the same tests gives confidence that if there is a failure, something has changed to affect that failure. The values that a test rely on shouldn't change based on environments, and tests such as unit tests should not depend on other external factors and dependencies (for example third party APIs) to run.
 
-### You MUST have a way of measuring the effectiveness of testing {data-requirement-id="R004"}
+### You MUST have a way of measuring the effectiveness of testing {data-requirement-id="D"}
 
 You need to know whether your test effectiveness has changed over the course of your development and that you haven't had any regressions on your changes. Tracking this effectiveness over time helps to understand the landscape of your testing moving forward.
 
 One way of doing this is through monitoring test coverage. Test coverage helps a team understand the amount of code that is tested within a codebase. Setting a minimum threshold (such as 80%) ensures that any new code is tested. Another example is mutation testing.
 
-### Tests MUST have a purpose and explicit result {data-requirement-id="R005"}
+### Tests MUST have a purpose and explicit result {data-requirement-id="E"}
 
 Tests must indicate why they are failing, showing expected and actual responses and the name of the test.
 
@@ -63,7 +63,7 @@ An example is through making sure pipelines fail when tests fail, and you're abl
 
 A test failing due to a regression often implies that a functionality has been added that contradict existing (and previous expectations), this should be reviewed to understand why this happened and what needs to be done to fix the regression issue. Although the area of concern may be unfamiliar, the information logged along with the test implementation should provide enough context to help with this review - in understanding what is being tested, what has gone wrong, and hence be able to reason about how the issue can be resolved.
 
-### You MUST think about the edge cases {data-requirement-id="R006"}
+### You MUST think about the edge cases {data-requirement-id="F"}
 
 Testing for all eventualities helps to write code that can handle errors and exceptions. This should include things like testing for illegal or no arguments, dependencies' edge cases (which can often be simulated through mocking dependencies as appropriate).
 

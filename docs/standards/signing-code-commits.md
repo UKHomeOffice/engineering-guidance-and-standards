@@ -3,7 +3,7 @@ layout: standard
 order: 1
 title: Signing code commits
 date: 2024-11-26
-id: SEGAS-00009
+id: S-009
 tags:
   - Source management
   - Secure development
@@ -26,7 +26,7 @@ When commit signing is not enforced, it is feasible for code to be committed wit
 
 ## Requirement(s)
 
-### All code commits MUST be cryptographically signed by the author of that commit {data-requirement-id="R001"}
+### All code commits MUST be cryptographically signed by the author of that commit {data-requirement-id="A"}
 
 Guidance on configuring git commit signing with common source code management systems is available as below.
 
@@ -35,7 +35,7 @@ Guidance on configuring git commit signing with common source code management sy
 - [GitHub - Signing commits](https://docs.github.com/en/enterprise-cloud@latest/authentication/managing-commit-signature-verification/signing-commits)
 - [Bitbucket - Using GPG keys](https://confluence.atlassian.com/bitbucketserver/using-gpg-keys-913477014.html)
 
-### All source code repositories MUST require all commits be signed {data-requirement-id="R002"}
+### All source code repositories MUST require all commits be signed {data-requirement-id="B"}
 
 While commit signing can often be enforced in the global configuration of source code management systems, this is not always implemented. Engineering teams must ensure that all of their repositories are configured to require commits be signed. Guidance on configuration for common source code management systems is available as below.
 

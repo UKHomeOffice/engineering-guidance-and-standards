@@ -3,7 +3,7 @@ layout: standard
 order: 1
 title: Service reliability
 date: 2024-04-26
-id: SEGAS-00014
+id: S-014
 tags:
   - Reliability
   - Infrastructure
@@ -16,24 +16,24 @@ Home Office systems should be able to withstand failures during various circumst
 
 ## Requirement(s)
 
-### Service reliability MUST be observable relative to defined service level expectations {data-requirement-id="R001"}
+### Service reliability MUST be observable relative to defined service level expectations {data-requirement-id="A"}
 
 Reliability expectations should be clear and baselined so that service level objectives (SLOs) can be defined for measures that can keep Home Office services reliable.
 
-### Service MUST be tolerant to expected and unexpected failure of a data centre {data-requirement-id="R002"}
+### Service MUST be tolerant to expected and unexpected failure of a data centre {data-requirement-id="B"}
 
 In the event of an unexpected catastrophic event (flooding, fire, etc.) or an expected event (data centre maintenance), an entire data centre may be lost causing outages of services that are hosted in the affected data centre.
 
 Although rare, services should consider the possibility and guard against such scenarios by spreading applications / services across multiple data centres (e.g. availability zones) either in active/active or active/passive configuration.
 
-### Service MUST be tolerant to expected and unexpected failure of physical or virtualised hardware as well as network {data-requirement-id="R003"}
+### Service MUST be tolerant to expected and unexpected failure of physical or virtualised hardware as well as network {data-requirement-id="C"}
 
 In the event of an unexpected event (hardware fault, withdrawal of virtualised hardware e.g. spot instances) or an expected event (maintenance activities) your service may suffer an outage.
 Such scenario is more common and your service should guard against such scenarios by operating:
 - from multiple data centres
 - from multiple physical / virtualised nodes
 
-### Service MUST be tolerant to expected and unexpected failure of upstream services such as databases {data-requirement-id="R004"}
+### Service MUST be tolerant to expected and unexpected failure of upstream services such as databases {data-requirement-id="D"}
 
 In the event of an unexpected event (failure of an upstream application, database, etc.) or an expected event (upgrade, maintenance activities, etc.) your service may suffer an outage.
 Your service should guard against such scenarios by:
@@ -44,7 +44,7 @@ Your service should guard against such scenarios by:
 When retrying transactions, particularly when an upstream service was down, avoid flooding the upstream service(s) with requests thus potentially creating a DDoS style attack on the upstream service, potentially causing further upstream service outages. Furthermore, implement a backoff strategy if your transactions allow it.
 
 
-### Service MUST be sized appropriately for normal operations and MUST be able to automatically scale as appropriate based on metrics {data-requirement-id="R005"}
+### Service MUST be sized appropriately for normal operations and MUST be able to automatically scale as appropriate based on metrics {data-requirement-id="E"}
 
 The service must be sized appropriately in terms of system resources (CPU, memory, storage, etc.) for normal operating conditions preventing unnecessary resource wastage.
 
@@ -59,13 +59,13 @@ Allowing for automatic scaling of a service not only enables a service to respon
 
 **Services should be continuously reviewed.**
 
-### Service MUST be able to handle requests to protect the overall service {data-requirement-id="R006"}
+### Service MUST be able to handle requests to protect the overall service {data-requirement-id="F"}
 
 The service must be able to apply rate limiting rules to protect itself from being overwhelmed by external and internal clients, preventing such scenarios as DDoS style attacks either intentional or accidental.
 
 Check that services respond accordingly during load and stress testing; usually services should respond with HTTP 503
 
-### Service MUST be able to tolerate expected load {data-requirement-id="R007"}
+### Service MUST be able to tolerate expected load {data-requirement-id="G"}
 
 Where required based off business requirements, the service can be load, soak or stressed tested to expected normal conditions as defined by the service volumetrics to:
 
@@ -73,7 +73,7 @@ Where required based off business requirements, the service can be load, soak or
 - identify and remediate performance bottlenecks
 - understand trigger points for scaling policies
 
-### Service MUST be able to tolerate expected stress {data-requirement-id="R008"}
+### Service MUST be able to tolerate expected stress {data-requirement-id="H"}
 
 The service must be stressed tested beyond normal load conditions (at least 200% of expected peak load), so as to:
 
@@ -83,7 +83,7 @@ The service must be stressed tested beyond normal load conditions (at least 200%
 
 This is particularly important as there will be hidden limits that affect scaling capacity, such as limits on upstream systems, cloud accounts, or network throughput on appliances connecting to 3rd parties/POISE.
 
-### Service MUST be soak tested {data-requirement-id="R009"}
+### Service MUST be soak tested {data-requirement-id="I"}
 
 The service must be soak tested to ensure normal operating conditions over time, from low, normal to high load situations, so as to:
 

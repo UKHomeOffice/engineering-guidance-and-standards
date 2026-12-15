@@ -3,7 +3,7 @@ layout: standard
 order: 1
 title: Managing the security of software dependencies
 date: 2023-09-08
-id: SEGAS-00007
+id: S-007
 tags:
   - Secure development
   - Software design
@@ -32,7 +32,7 @@ Home Office engineering teams are required to manage software dependencies proac
 
 ## Requirement(s)
 
-### You MUST assess the security of external components before introducing them into software designs {data-requirement-id="R001"}
+### You MUST assess the security of external components before introducing them into software designs {data-requirement-id="A"}
 
 You must understand how well developed and maintained your software components are. The [Open Source Security Foundation (OSSF) has a framework for assessing the security of open source projects](https://github.com/ossf/scorecard#scorecard-checks). You should use the [OSSF Scorecard](https://github.com/ossf/scorecard) as part of your assessment of open source dependencies, and use similar criteria to assess the security of other dependencies. Key questions to answer include:
 
@@ -43,13 +43,13 @@ You must understand how well developed and maintained your software components a
 
 Assessment of software components should take in to account nested or transitive dependencies as well as direct dependencies.
 
-### You MUST maintain a discoverable dependency tree for your systems {data-requirement-id="R002"}
+### You MUST maintain a discoverable dependency tree for your systems {data-requirement-id="B"}
 
 [POMs](https://maven.apache.org/guides/introduction/introduction-to-the-pom.html) and [package.json](https://docs.npmjs.com/cli/v9/configuring-npm/package-json) are examples of files that include the specification of dependencies required to build a piece of software. However they do not always provide a full picture of the dependency tree of a built application, this because they do not always specify precisely which version of a dependency is to be used, and they do not always elaborate on nested dependencies.
 
 Engineers must be able to fully understand which dependencies are running or included in an application, and be able to tie built artefacts to a precise dependency tree and versioned code. Teams should generate Software Bills of Materials (SBOMs) in the build process, and share them with operations teams, so that vulnerabilities in applications can be accurately identified and appropriately remediated.
 
-### You MUST proactively identify vulnerabilities in dependencies with scanning and other tools {data-requirement-id="R003"}
+### You MUST proactively identify vulnerabilities in dependencies with scanning and other tools {data-requirement-id="C"}
 
 Teams must identify and then triage vulnerabilities in their code and dependencies, understand and document the risks to the product, and then instigate the appropriate course of action to mitigate them. Scanning tools assist with this by providing checks for known vulnerabilities, and can increase the automation of their mitigation, for example raising pull requests. However, teams should also subscribe to security bulletins for components when scanning tools do not provide sufficient coverage.
 
@@ -59,7 +59,7 @@ Vulnerability scanning should be automated and implemented in multiple locations
 - In pipelines. Vulnerability scanners like Trivy should be employed to check code and dependencies as they are built, and can also scan containers. This reduces the risk of vulnerabilities being built into artefacts and allows for pipelines to be failed on set criteria
 - Vulnerabilities can become known in applications that have previously been successfully built. Regular and continuous scanning of built artefacts allows teams to understand the risks to running systems in higher environments. Discoverable and accurate dependency trees assist with this
 
-### You MUST regularly update, replace and remove dependencies {data-requirement-id="R004"}
+### You MUST regularly update, replace and remove dependencies {data-requirement-id="D"}
 
 [Vulnerable and outdated components remains an OWASP Top 10 application security risk](https://owasp.org/Top10/A06_2021-Vulnerable_and_Outdated_Components/). Un-patchable systems are a [recognised anti-pattern](https://www.ncsc.gov.uk/whitepaper/security-architecture-anti-patterns#section_8) that prevent or delay the mitigation of those security risks, and introduce further risks to the timely management of technical debt. Teams must be prepared to patch systems at short notice.
 

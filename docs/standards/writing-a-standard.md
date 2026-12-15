@@ -3,7 +3,7 @@ layout: standard
 order: 1
 title: Writing a standard
 date: 2023-08-04
-id: SEGAS-00001
+id: S-001
 tags: []
 ---
 
@@ -17,21 +17,21 @@ information.
 
 ## Requirement(s)
 
-### A standard MUST have an ID {data-requirement-id="R001"}
+### A standard MUST have an ID {data-requirement-id="A"}
 
-An unambiguous and unique identifier is needed for each standard. This provides clarity and can be helpful in communication. This must be included as part of the page metadata.
+An unambiguous and unique identifier is needed for each standard. Use the format `S-XXX`, where `XXX` is a three-digit number, and include the ID in the page metadata. This provides clarity and can be helpful in communication.
 
 ```yaml
 layout: standard
 order: 1
 title: Writing a standard
 date: 2024-11-28
-id: SEGAS-00001
+id: S-001
 tags:
   - Example
 ```
 
-### A standard MUST have a title {data-requirement-id="R002"}
+### A standard MUST have a title {data-requirement-id="B"}
 
 A short meaningful name is helpful to reference in conversation. Don't include words like 'Standard', 'Principle', 'Pattern' or 'Guidance' where they are redundant. It must be provided in the page metadata which will form the heading on the page.
 
@@ -41,13 +41,13 @@ title: Writing a standard
 
 The filename must be the kebab-cased title so that the standard's url matches its title. E.g. `writing-a-standard.md`.  
 
-### A standard MUST have a description {data-requirement-id="R003"}
+### A standard MUST have a description {data-requirement-id="C"}
 
 An overview for each standard must be included.  This will add high level information about the collection of requirements that make up the standard. This section will be used as a rationale for the standard as a whole.
 
 It must be no longer than 2 paragraphs and make it very clear whether this standard is relevant to the reader. It will be the first paragraph in the markdown file following the metadata.
 
-### A standard MUST have one or more requirements {data-requirement-id="R004"}
+### A standard MUST have one or more requirements {data-requirement-id="D"}
 
 The requirements are the explicit expectations of the standard. Engineers need to know what to do to meet the standard and will clearly state what MUST apply.
 
@@ -56,12 +56,12 @@ There must be details on the context and justification of each requirement, as t
 Write each requirement as a level-three heading followed by its description and any supporting information. Every requirement heading MUST have a `data-requirement-id` attribute. The site automatically generates the requirements menu and a separate card for each heading. Do not add a manual menu list or card markup.
 
 ```md
-### A standard MUST have an ID {data-requirement-id="R017"}
+### A standard MUST have an ID {data-requirement-id="G"}
 ```
 
-The card ID will combine the standard ID and requirement number, for example `SEGAS-00001-R017`. Each number must use the format `R001` and be unique within the standard. The site build will fail if a requirement ID is missing, invalid, or duplicated. The attribute does not change the heading's link anchor.
+The card ID combines the shortened standard ID and requirement letter, for example `S-001-A` for standard `S-001` and requirement letter `A`. Each requirement letter must be a single uppercase letter from `A` to `Z` and unique within the standard. The site build will fail if a requirement ID is missing, invalid, or duplicated. The attribute does not change the heading's link anchor.
 
-### A standard MUST have tags {data-requirement-id="R005"}
+### A standard MUST have tags {data-requirement-id="E"}
 
 We use tags as a means to link entities in the body of standards. From principles, through standards, to patterns and guidance. Tags should be based on the relevant domain to achieve this.
 
@@ -73,7 +73,7 @@ tags:
   - Security
 ```
 
-### A standard MUST show when it was last updated {data-requirement-id="R006"}
+### A standard MUST show when it was last updated {data-requirement-id="F"}
 
 Products and services are built to a standard and as time goes by standards evolve. Show the date the standard was last updated. The metadata needs to include the date in YYYY-MM-DD format (see below).
 

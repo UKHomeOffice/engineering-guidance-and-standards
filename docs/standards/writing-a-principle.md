@@ -3,7 +3,7 @@ layout: standard
 order: 1
 title: Writing a principle
 date: 2024-11-28
-id: SEGAS-00002
+id: S-002
 tags: []
 ---
 
@@ -15,7 +15,7 @@ Home Office engineering principles will be written to include each of the compon
 
 ## Requirement(s)
 
-### A principle MUST have a title {data-requirement-id="R001"}
+### A principle MUST have a title {data-requirement-id="A"}
 
 State the essence of the principle and make it easy to remember. Avoid ambiguous words such as: "support", "open", "consider", and remove unnecessary adjectives and adverbs (fluff). The title must be included as part of the page metadata.
 
@@ -29,25 +29,25 @@ tags:
 
 The filename must be the kebab-cased title so that the principle's url matches its title. E.g. `writing-a-principle.md`.
 
-### A principle MUST have a description {data-requirement-id="R002"}
+### A principle MUST have a description {data-requirement-id="B"}
 
 This description should be no longer than 2 paragraphs. It will be the first paragraph in the markdown file following the metadata. The reader should readily discern the answer to the question: "How does this affect me?".
 
 Succinctly communicate the fundamental principle. It is vital that the description of the principle is unambiguous. Avoid referencing specific technology and platforms, principles will usually span multiple technologies.
 
-### A principle MUST have a rationale {data-requirement-id="R003"}
+### A principle MUST have a rationale {data-requirement-id="C"}
 
 State why the principle is important and why it has been adopted. Highlight the technical and business benefits of adhering to the principle. Do not oversimplify or overestimate the merit of the principle.
 
 The reader should readily discern the answer to: "Why do we do this?"
 
-### A principle MUST include applications and implications {data-requirement-id="R004"}
+### A principle MUST include applications and implications {data-requirement-id="D"}
 
 Highlight ways to apply the principle - approaches, activities and tasks - then elaborate on the value of those things. If there are any known negative implications then you must also clearly state these. This could be a bullet point list.
 
 You do not need to write a complete set of things to do or enumerate on all of the implications. The reader should have a list of helpful examples of "How can we do this, and what happens if we don't?".
 
-### A principle MUST have tags {data-requirement-id="R005"}
+### A principle MUST have tags {data-requirement-id="E"}
 
 We use tags as a means to link entities in the body of standards. From principles, through standards, to patterns and guidance. Tags should be based on the relevant domain to achieve this.
 
@@ -59,7 +59,7 @@ tags:
   - Security
 ```
 
-### A principle MUST show when it was last updated {data-requirement-id="R006"}
+### A principle MUST show when it was last updated {data-requirement-id="F"}
 
 Show the date the principle was last updated. The metadata needs to include the date in YYYY-MM-DD format (see below).
 

@@ -35,10 +35,10 @@ permalink: /standards.schema.json
             ],
             "properties": {
                 "id": {
-                    "title": "SEGAS ID",
+                    "title": "Standard ID",
                     "description": "A unique ID for the specification",
                     "type": "string",
-                    "pattern": "^SEGAS-\\d{5}$"
+                    "pattern": "^S-\\d{3}$"
                 },
                 "title": {
                     "title": "Title",
@@ -97,7 +97,7 @@ permalink: /standards.schema.json
                     "title": "Requirement identifier",
                     "description": "The unique identifier for this requirement, including its standard ID.",
                     "type": "string",
-                    "pattern": "^SEGAS-\\d{5}-R\\d{3}$"
+                    "pattern": "^S-\\d{3}-[A-Z]$"
                 }
             }
         }
