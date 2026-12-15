@@ -6,7 +6,7 @@ import extractRequirementCards from "../../../lib/filters/extractRequirementCard
 test("extracts requirement cards and menu links from requirement headings", () => {
   const html = `
     <p>Standard introduction.</p>
-    <h2>Requirements</h2>
+    <h2 id="requirements">Requirements</h2>
     <h3 id="first" data-requirement-id="R007">First requirement</h3>
     <p>First description with <a href="/guidance/">supporting guidance</a>.</p>
     <h4 id="additional-detail">Additional detail</h4>
@@ -18,6 +18,7 @@ test("extracts requirement cards and menu links from requirement headings", () =
 
   const result = extractRequirementCards(html, "SEGAS-00008");
 
+  assert.equal(result.headingId, "requirements");
   assert.equal(result.requirements.length, 2);
   assert.deepEqual(result.requirements.map(({ requirementId, title, sectionId, menuHref }) => ({
     requirementId,

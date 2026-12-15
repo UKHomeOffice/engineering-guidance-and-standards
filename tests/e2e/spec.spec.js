@@ -64,6 +64,18 @@ test.describe("Standard requirement cards", () => {
     await menuLink.click();
     await expect(targetSection).toBeInViewport();
   });
+
+  test("requirement cards link back to the requirements heading", async ({ page }) => {
+    await page.goto(`${testing_params.TEST_ROOT_URL}/standards/developer-testing/`);
+
+    const cards = page.locator(".app-standard-requirement-card");
+    const backLinks = cards.getByRole("link", { name: "Back to requirements" });
+    await expect(backLinks).toHaveCount(6);
+    await expect(backLinks.first()).toHaveAttribute("href", "#requirement-s");
+    await backLinks.last().click();
+    await expect(page).toHaveURL(/#requirement-s$/);
+    await expect(page.locator("#requirement-s")).toBeInViewport();
+  });
 });
 
 test.describe("Standard requirement cards without JavaScript", () => {
