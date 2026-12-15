@@ -50,6 +50,24 @@ test("generates menu links from requirement heading IDs instead of Markdown link
   assert.equal(result.requirements[0].description, "<p>Description.</p>");
 });
 
+test("preserves content after the requirements for rendering after the cards", () => {
+  const html = `
+    <h2>Requirements</h2>
+    <h3 id="first" data-requirement-id="R001">First requirement</h3>
+    <p>Description.</p>
+    <hr>
+    <h2 id="template">Template</h2>
+    <p>Use the <a href="/template/">standard template</a>.</p>
+    <hr>
+  `;
+
+  const result = extractRequirementCards(html, "SEGAS-00008");
+
+  assert.match(result.after, /^<hr>/);
+  assert.match(result.after, /<h2 id="template">Template<\/h2>/);
+  assert.match(result.after, /<a href="\/template\/">standard template<\/a>/);
+});
+
 test("requires every requirement heading to have an ID", () => {
   const html = `
     <h2>Requirements</h2>
