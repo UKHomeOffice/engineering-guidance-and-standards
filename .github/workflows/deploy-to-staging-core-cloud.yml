@@ -51,8 +51,11 @@ jobs:
           GITHUB_COMMIT_SHA: ${{ github.sha }}
           SITE_ROOT: https://development-segas.staticsite.core.homeoffice.gov.uk/
 
+      # Serve from a separate directory. `eleventy --serve` rebuilds the site
+      # without SITE_ROOT, and writing that build to _site would replace the
+      # one synced to S3, leaving localhost:8080 URLs on the live site.
       - name: Start server
-        run: npm run serve -- --port ${{ env.TEST_PORT }} &
+        run: npm run serve -- --port ${{ env.TEST_PORT }} --output=_site_e2e &
 
       - name: Wait for server
         shell: bash
@@ -107,6 +110,13 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         if: always()
+
+      - name: Check the build has no local URLs
+        run: |
+          if grep -rl "localhost:${{ env.TEST_PORT }}" _site; then
+            echo "::error::_site contains localhost URLs, so SITE_ROOT was not applied to the build being synced"
+            exit 1
+          fi
 
       - name: Sync
         uses: Home-Office-Digital/core-cloud-static-sites-action@1.1.0
