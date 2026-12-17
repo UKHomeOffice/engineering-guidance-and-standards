@@ -4,6 +4,9 @@ order: 1
 title: Writing a standard
 date: 2023-08-04
 id: SEGAS-00001
+owner: ""
+accountableRole: ""
+governanceGroup: ""
 tags: []
 ---
 
@@ -56,7 +59,7 @@ There must be details on the context and justification of each requirement, as t
 Write each requirement as a level-three heading followed by its description and any supporting information. Every requirement heading MUST have a `data-requirement-id` attribute. The site automatically generates the requirements menu and a separate card for each heading. Do not add a manual menu list or card markup.
 
 ```md
-### A standard MUST have an ID {data-requirement-id="G"}
+### A standard MUST have an ID {data-requirement-id="A"}
 ```
 
 The card ID combines the standard ID and requirement letter, for example `SEGAS-00001-A` for standard `SEGAS-00001` and requirement letter `A`. Each requirement letter must be a single uppercase letter from `A` to `Z` and unique within the standard. The site build will fail if a requirement ID is missing, invalid, or duplicated. The attribute does not change the heading's link anchor.
@@ -80,6 +83,20 @@ Products and services are built to a standard and as time goes by standards evol
 ```yaml
 date: 2023-12-31
 ```
+
+The site calculates the next review date as 730 days after this date, matching the default content review alert. Update the date when the standard is amended or formally reviewed. The site also displays the Git commit that last changed the standard and links to that version; even metadata-only changes create a new version.
+
+### A standard MUST identify its owner, accountable role and governance group {data-requirement-id="G"}
+
+Record the team or person responsible for maintaining the standard, the role ultimately accountable for it, and the governance group that approved it in the pull request:
+
+```yaml
+owner: Example team
+accountableRole: Example accountable role
+governanceGroup: Example governance group
+```
+
+These values must be supplied for new standards. Existing standards with unknown values are shown as not yet assigned until maintainers provide accurate details. Reviewers must confirm that the recorded governance group approved the pull request; a GitHub team review request alone does not establish approval.
 ---
 
 ## Template

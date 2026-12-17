@@ -23,6 +23,13 @@ test.describe('Check pages contain valid links', () => {
       (page_data.url.includes("patterns") && !page_data.url.endsWith("patterns/"))) {
       test(`${page_data.title} (${page_data.url}) contains version permalink`, async ({ page }) => {
         await page.goto(testing_params.TEST_ROOT_URL + page_data.url);
+        const unavailableVersion = page.locator(".govuk-summary-list__row")
+          .filter({ has: page.getByText("Version", { exact: true }) })
+          .getByText("Unavailable", { exact: true });
+        if (page_data.url.startsWith("/standards/") && await unavailableVersion.count()) {
+          await expect(page.locator(".version-permalink")).toHaveCount(0);
+          return;
+        }
         await expect(page.locator(".version-permalink")).toContainText(
           "Content version permalink (GitHub) (opens in a new tab)"
         );

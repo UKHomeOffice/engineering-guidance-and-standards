@@ -4,6 +4,9 @@ order: 1
 title: Open source licensing
 date: 2025-08-27
 id: SEGAS-00004
+owner: ""
+accountableRole: ""
+governanceGroup: ""
 tags:
 - Source management
 ---

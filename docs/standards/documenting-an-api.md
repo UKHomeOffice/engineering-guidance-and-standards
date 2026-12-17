@@ -4,6 +4,9 @@ order: 1
 title: Documenting an API
 date: 2025-03-21
 id: SEGAS-00016
+owner: ""
+accountableRole: ""
+governanceGroup: ""
 tags:
   - Software design
   - API Design

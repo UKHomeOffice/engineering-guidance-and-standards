@@ -4,6 +4,9 @@ order: 1
 title: Low code workflow naming
 date: 2023-11-15 
 id: SEGAS-00012
+owner: ""
+accountableRole: ""
+governanceGroup: ""
 tags:
   - Low code
   - Software design

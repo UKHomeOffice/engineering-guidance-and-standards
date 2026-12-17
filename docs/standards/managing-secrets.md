@@ -4,6 +4,9 @@ order: 1
 title: Managing secrets
 date: 2023-08-08
 id: SEGAS-00006
+owner: ""
+accountableRole: ""
+governanceGroup: ""
 tags:
 - Source management
 - Build, release and deploy

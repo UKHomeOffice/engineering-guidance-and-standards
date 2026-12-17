@@ -8,6 +8,7 @@ import { scanRepository } from "./content-review/scan.js";
 import { buildIssuePayloadFactory, loadReviewContentTemplate } from "./content-review/template.js";
 import { findExistingOpenIssueByKey, createIssue } from "./content-review/github.js";
 import { parseBoolean, parseLabels } from "./content-review/helpers.js";
+import { DEFAULT_REVIEW_WINDOW_DAYS } from "../lib/standard-metadata.js";
 
 export async function runCli({ env = process.env, stdout = console.log } = {}) {
   const config = parseCliConfig(env);
@@ -34,8 +35,8 @@ function parseCliConfig(env) {
   return {
     dryRun: parseBoolean(env.DRY_RUN, true),
     reviewWindowDays: (() => {
-      const parsed = Number(String(env.REVIEW_WINDOW_DAYS ?? "").trim() || "730");
-      return Number.isFinite(parsed) && parsed >= 0 ? parsed : 730;
+      const parsed = Number(String(env.REVIEW_WINDOW_DAYS ?? "").trim() || DEFAULT_REVIEW_WINDOW_DAYS);
+      return Number.isFinite(parsed) && parsed >= 0 ? parsed : DEFAULT_REVIEW_WINDOW_DAYS;
     })(),
     siteRoot: env.SITE_ROOT || "https://engineering.homeoffice.gov.uk",
     repository: env.GITHUB_REPOSITORY,
