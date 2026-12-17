@@ -1,7 +1,7 @@
 ---
 layout: pattern
 order: 1
-title: Performance Testing of AI systems
+title: Performance Testing of AI systems v0.2
 date: 2026-10-01
 tags:
   - Quality engineering
