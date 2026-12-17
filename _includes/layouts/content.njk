@@ -1,4 +1,4 @@
-{% extends "../../node_modules/@x-govuk/govuk-eleventy-plugin/src/layouts/base.njk" %}
+{% extends "layouts/base.njk" %}
 
 {% block beforeContent %}
   <nav aria-label="Breadcrumbs">
@@ -36,7 +36,9 @@
         {% endif %}
       </p>
 
-      {{ appProseScope(content) if content }}
+      {% block mainContent %}
+        {{ appProseScope(content) if content }}
+      {% endblock %}
 
       {% if gitHashPath %}
         <p class="govuk-body">

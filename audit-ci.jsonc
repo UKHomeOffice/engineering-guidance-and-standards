@@ -6,5 +6,6 @@
   "moderate": true,
   "low": true,
   "report-type": "summary",
-  "allowlist": []
+  "allowlist": [
+  ]
 }

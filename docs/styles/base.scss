@@ -140,3 +140,33 @@ body, .govuk-template__body {
   display: inline-block;
   min-height: 24px;
 }
+
+.app-standard-requirement-cards {
+  display: grid;
+  gap: govuk-spacing(4);
+  margin: govuk-spacing(6) 0;
+}
+
+.app-standard-requirement-section {
+  scroll-margin-top: govuk-spacing(4);
+
+  &:target {
+    outline: 3px solid govuk-functional-colour(focus);
+    outline-offset: govuk-spacing(1);
+  }
+}
+
+.app-standard-requirement-card {
+  margin-bottom: 0;
+  background-color: govuk-colour("white");
+
+  .govuk-summary-card__content {
+    padding-bottom: govuk-spacing(3);
+  }
+}
+
+.app-standard-requirement-card__heading {
+  p {
+    margin-bottom: govuk-spacing(2);
+  }
+}
