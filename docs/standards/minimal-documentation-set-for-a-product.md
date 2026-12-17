@@ -4,6 +4,9 @@ order: 1
 title: Minimal documentation set for a product
 date: 2024-03-14
 id: SEGAS-00003
+owner: ""
+accountableRole: ""
+governanceGroup: ""
 tags:
 - Documentation
 - Ways of working

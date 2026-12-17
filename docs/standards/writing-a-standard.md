@@ -4,6 +4,9 @@ order: 1
 title: Writing a standard
 date: 2023-08-04
 id: SEGAS-00001
+owner: ""
+accountableRole: ""
+governanceGroup: ""
 tags: []
 ---
 

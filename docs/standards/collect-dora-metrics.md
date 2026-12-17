@@ -4,6 +4,9 @@ order: 1
 title: Collect DORA metrics
 date: 2025-11-14
 id: SEGAS-00018
+owner: ""
+accountableRole: ""
+governanceGroup: ""
 tags:
   - Build, release and deploy
   - Infrastructure

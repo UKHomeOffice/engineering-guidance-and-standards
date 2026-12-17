@@ -4,6 +4,9 @@ order: 1
 title: Managing the security of software dependencies
 date: 2023-09-08
 id: SEGAS-00007
+owner: ""
+accountableRole: ""
+governanceGroup: ""
 tags:
   - Secure development
   - Software design
