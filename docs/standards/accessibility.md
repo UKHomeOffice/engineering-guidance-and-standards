@@ -4,6 +4,9 @@ order: 1
 title: Accessibility
 date: 2025-08-13
 id: SEGAS-00008
+owner: ""
+accountableRole: ""
+governanceGroup: ""
 tags:
   - Software design
   - Accessibility

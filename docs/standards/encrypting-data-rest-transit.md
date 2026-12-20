@@ -4,6 +4,9 @@ order: 1
 title: Encrypting data at rest and in transit
 date: 2023-09-08
 id: SEGAS-00010
+owner: ""
+accountableRole: ""
+governanceGroup: ""
 tags:
   - Secure development
   - Encryption

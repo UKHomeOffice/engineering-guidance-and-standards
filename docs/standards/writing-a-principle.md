@@ -4,6 +4,9 @@ order: 1
 title: Writing a principle
 date: 2024-11-28
 id: SEGAS-00002
+owner: ""
+accountableRole: ""
+governanceGroup: ""
 tags: []
 ---
 

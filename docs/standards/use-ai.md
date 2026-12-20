@@ -4,6 +4,9 @@ order: 1
 title: Use AI
 date: 2026-03-20
 id: SEGAS-00020
+owner: ""
+accountableRole: ""
+governanceGroup: ""
 tags:
   - Generative AI
   - Artificial intelligence (AI)

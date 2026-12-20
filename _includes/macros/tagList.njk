@@ -1,6 +1,10 @@
-{% macro tagList(theTags) %}
+{% macro tagList(theTags, displayAsTags) %}
 {%- for tag in theTags | filterTagList %}
   {%- set tagUrl %}/tags/{{ tag | slugify }}/{% endset %}
-  <a href="{{ tagUrl }}" class="x-govuk-sub-navigation__link">{{ tag }}</a>{%- if not loop.last %}, {% endif %}
+  {% if displayAsTags %}
+    <a href="{{ tagUrl }}" class="govuk-tag govuk-link govuk-link--text-colour app-topic-tag">{{ tag }}</a>
+  {%- else %}
+    <a href="{{ tagUrl }}" class="x-govuk-sub-navigation__link">{{ tag }}</a>{%- if not loop.last %}, {% endif %}
+  {%- endif %}
 {%- endfor %}
 {% endmacro %}
